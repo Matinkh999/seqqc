@@ -143,8 +143,8 @@ def _number(value):
     return "n/a" if value is None else f"{value:.2f}"
 
 
-def format_summary(acc, path, first_reads=()):
-    """Text report of a finished QualityAccumulator."""
+def format_summary(acc, path, first_reads=(), extra=()):
+    """Text report of a finished QualityAccumulator; extra lines are added after the Q30 line."""
     lines = [
         f"file                : {Path(path).name}",
         f"reads               : {acc.reads:,}",
@@ -156,6 +156,7 @@ def format_summary(acc, path, first_reads=()):
         f"Q20 (Q >= 20)       : {acc.q20_percent:.2f} %",
         f"Q30 (Q >= 30)       : {acc.q30_percent:.2f} %",
     ]
+    lines += list(extra)
     if first_reads:
         lines += ["", f"first {len(first_reads)} reads", f"{'read_id':<16}{'length':>8}{'mean_Phred':>12}"]
         lines += [f"{rid:<16}{length:>8}{mean:>12.2f}" for rid, length, mean in first_reads]

@@ -1,14 +1,16 @@
 """Base class and registry for metrics (the plugin interface).
 
-Every metric is a small class with three methods:
+A metric is a small class that sees every read of a FASTQ file exactly once:
 
-* update(batch) - receive one batch of reads (called many times)
-* result()      - return a JSON-serialisable dict (called once, at the end)
-* plot(ax)      - optional: draw the metric on a matplotlib Axes
+* update(record) - receive one read (a FastqRecord); called once per read
+* result()       - return the single summary values as a JSON-serialisable dict
+* tables()       - optional: tables for CSV files, {"file_name": (header, rows)}
+* plot(ax)       - optional: draw the metric on a matplotlib Axes
 
-The core reads the file once and hands every batch to all registered metrics.
-Adding a new metric = one new class + the @register_metric decorator; the core
-does not change.
+The pipeline reads the file once and hands every read to all metrics, so memory
+use depends on what the metrics keep (a few counters per read position), not on
+the size of the file. Adding a new metric = one new class + the @register_metric
+decorator; the core does not change.
 """
 
 from abc import ABC, abstractmethod
@@ -17,16 +19,23 @@ _REGISTRY: dict[str, type["BaseMetric"]] = {}
 
 
 class BaseMetric(ABC):
-    #: unique key used in the JSON report and on the command line
+    #: unique key used on the command line and in the reports
     name: str = ""
 
+    def __init__(self, offset: int = 33):
+        self.offset = offset  # Phred offset of the quality characters (33 or 64)
+
     @abstractmethod
-    def update(self, batch) -> None:
-        """Consume one batch of reads (the batch type is defined in week 2)."""
+    def update(self, record) -> None:
+        """Consume one read (a FastqRecord). Called once per read."""
 
     @abstractmethod
     def result(self) -> dict:
-        """Return the final values as a JSON-serialisable dict."""
+        """Return the single summary values as a JSON-serialisable dict."""
+
+    def tables(self) -> dict:
+        """Optional: tables for CSV files, as {file_name_without_extension: (header, rows)}."""
+        return {}
 
     def plot(self, ax) -> None:
         """Optional: draw the metric on ``ax``. The default draws nothing."""

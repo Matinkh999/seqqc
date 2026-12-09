@@ -1,20 +1,112 @@
-"""Command-line interface (full implementation planned for week 4)."""
+"""The main command line:  seqqc fastq | fasta | compare  (and seqqc --version)."""
 
 import argparse
+import csv
+import sys
 
 from . import __version__
+from .compare import FastQCFormatError, compare_fastq_with_fastqc, format_checks, write_checks_csv
+from .fasta_stats import main as fasta_main
+from .fastq_stats import format_summary
+from .io import FormatError
+from .pipeline import default_metrics, extra_summary_lines, run_fastq, write_tables
+
+ERRORS = (OSError, FormatError, FastQCFormatError, UnicodeDecodeError)
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser():
     parser = argparse.ArgumentParser(
         prog="seqqc",
-        description="Quality control for DNA sequencing data (FASTQ/FASTA).",
+        description="Quality control for DNA sequencing data (FASTQ / FASTA).",
     )
     parser.add_argument("--version", action="version", version=f"seqqc {__version__}")
+    commands = parser.add_subparsers(dest="command", metavar="command")
+
+    fastq = commands.add_parser("fastq", help="quality report of a FASTQ file")
+    fastq.add_argument("fastq", help="FASTQ file (.fastq, .fq; .gz is fine)")
+    fastq.add_argument("--offset", type=int, choices=(33, 64), default=33,
+                       help="Phred offset of the quality characters (default: 33)")
+    fastq.add_argument("--out-dir", metavar="DIR",
+                       help="write the numeric results as CSV files into this directory")
+    fastq.add_argument("--per-read", metavar="CSV",
+                       help="also write the mean Phred score of every read to this CSV file")
+    fastq.add_argument("--show", type=int, default=5, metavar="N",
+                       help="print the mean Phred score of the first N reads (default: 5)")
+
+    fasta = commands.add_parser("fasta", help="length and GC%% of every sequence of a FASTA file")
+    fasta.add_argument("fasta", help="FASTA file (.fasta, .fa, .fna; .gz is fine)")
+
+    compare = commands.add_parser("compare", help="compare seqqc with the data file written by FastQC")
+    compare.add_argument("fastq", help="the FASTQ file that FastQC analysed")
+    compare.add_argument("fastqc", help="fastqc_data.txt, or the *_fastqc.zip file that contains it")
+    compare.add_argument("--offset", type=int, choices=(33, 64), default=33,
+                         help="Phred offset of the quality characters (default: 33)")
+    compare.add_argument("--out", metavar="CSV", help="also write the table of checks to this CSV file")
     return parser
 
 
+def _fastq_command(args):
+    metrics = default_metrics(args.offset)
+    by_name = {metric.name: metric for metric in metrics}
+    quality = by_name["read_quality"]
+    first_reads = []
+    csv_file = writer = None
+
+    def on_read(record):
+        mean = quality.last_mean
+        read_id = (record.name.split() or ["(unnamed)"])[0]
+        if len(first_reads) < args.show:
+            first_reads.append((read_id, len(record.seq), mean))
+        if writer:
+            writer.writerow([read_id, len(record.seq), f"{mean:.4f}"])
+
+    written = []
+    try:
+        if args.per_read:
+            csv_file = open(args.per_read, "w", newline="", encoding="utf-8")
+            writer = csv.writer(csv_file)
+            writer.writerow(["read_id", "length", "mean_phred"])
+        run_fastq(args.fastq, metrics, args.offset, on_read)
+        if quality.acc.reads == 0:
+            print(f"error: no reads found in {args.fastq}", file=sys.stderr)
+            return 1
+        if args.out_dir:
+            written = write_tables(metrics, args.out_dir)
+    except ERRORS as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    finally:
+        if csv_file:
+            csv_file.close()
+
+    print(format_summary(quality.acc, args.fastq, first_reads, extra_summary_lines(metrics)))
+    if written:
+        print("", f"CSV files in {args.out_dir}:", sep="\n")
+        for name in written:
+            print(f"  {name}")
+    return 0
+
+
+def _compare_command(args):
+    try:
+        checks = compare_fastq_with_fastqc(args.fastq, args.fastqc, args.offset)
+        if args.out:
+            write_checks_csv(checks, args.out)
+    except ERRORS as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(format_checks(checks))
+    return 1 if any(check.ok is False for check in checks) else 0
+
+
 def main(argv=None) -> int:
-    build_parser().parse_args(argv)
-    print("seqqc: nothing implemented yet (project skeleton, week 1).")
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command == "fastq":
+        return _fastq_command(args)
+    if args.command == "fasta":
+        return fasta_main([args.fasta])
+    if args.command == "compare":
+        return _compare_command(args)
+    parser.print_help()
     return 0
