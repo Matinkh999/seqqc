@@ -8,16 +8,12 @@ version = "0.1.0"
 description = "A small, extensible quality-control tool for DNA sequencing data (FASTQ/FASTA)"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "numpy",
-    "matplotlib",
-]
+dependencies = []          # the core uses only the Python standard library
 
 [project.optional-dependencies]
-dev = [
-    "pytest",
-    "biopython",   # only used to cross-check our results
-]
+plots = ["matplotlib"]     # needed from week 5 (plots)
+dev = ["pytest"]
+crosscheck = ["biopython"] # only used to cross-check results
 
 [project.scripts]
 seqqc = "seqqc.cli:main"
