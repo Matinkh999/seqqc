@@ -1,0 +1,674 @@
+module,where,statistic,fastqc,seqqc,difference
+Basic Statistics,-,Total Sequences,50000,50000,0
+Basic Statistics,-,Sequence length (shortest + longest),202,202,0
+Basic Statistics,-,%GC,40,40,0
+Per base sequence quality,position 1,mean quality,32.04002,32.04002,0
+Per base sequence quality,position 1,median quality,33,33,0
+Per base sequence quality,position 1,lower quartile,33,33,0
+Per base sequence quality,position 1,upper quartile,33,33,0
+Per base sequence quality,position 1,10th percentile,33,33,0
+Per base sequence quality,position 1,90th percentile,33,33,0
+Per base sequence quality,position 2,mean quality,32.1338,32.1338,7.105e-15
+Per base sequence quality,position 2,median quality,33,33,0
+Per base sequence quality,position 2,lower quartile,33,33,0
+Per base sequence quality,position 2,upper quartile,33,33,0
+Per base sequence quality,position 2,10th percentile,33,33,0
+Per base sequence quality,position 2,90th percentile,33,33,0
+Per base sequence quality,position 3,mean quality,32.08624,32.08624,7.105e-15
+Per base sequence quality,position 3,median quality,33,33,0
+Per base sequence quality,position 3,lower quartile,33,33,0
+Per base sequence quality,position 3,upper quartile,33,33,0
+Per base sequence quality,position 3,10th percentile,33,33,0
+Per base sequence quality,position 3,90th percentile,33,33,0
+Per base sequence quality,position 4,mean quality,32.11636,32.11636,0
+Per base sequence quality,position 4,median quality,33,33,0
+Per base sequence quality,position 4,lower quartile,33,33,0
+Per base sequence quality,position 4,upper quartile,33,33,0
+Per base sequence quality,position 4,10th percentile,33,33,0
+Per base sequence quality,position 4,90th percentile,33,33,0
+Per base sequence quality,position 5,mean quality,32.1814,32.1814,0
+Per base sequence quality,position 5,median quality,33,33,0
+Per base sequence quality,position 5,lower quartile,33,33,0
+Per base sequence quality,position 5,upper quartile,33,33,0
+Per base sequence quality,position 5,10th percentile,33,33,0
+Per base sequence quality,position 5,90th percentile,33,33,0
+Per base sequence quality,position 6,mean quality,35.35386,35.35386,0
+Per base sequence quality,position 6,median quality,37,37,0
+Per base sequence quality,position 6,lower quartile,37,37,0
+Per base sequence quality,position 6,upper quartile,37,37,0
+Per base sequence quality,position 6,10th percentile,33,33,0
+Per base sequence quality,position 6,90th percentile,37,37,0
+Per base sequence quality,position 7,mean quality,35.65312,35.65312,0
+Per base sequence quality,position 7,median quality,37,37,0
+Per base sequence quality,position 7,lower quartile,37,37,0
+Per base sequence quality,position 7,upper quartile,37,37,0
+Per base sequence quality,position 7,10th percentile,33,33,0
+Per base sequence quality,position 7,90th percentile,37,37,0
+Per base sequence quality,position 8,mean quality,35.71966,35.71966,7.105e-15
+Per base sequence quality,position 8,median quality,37,37,0
+Per base sequence quality,position 8,lower quartile,37,37,0
+Per base sequence quality,position 8,upper quartile,37,37,0
+Per base sequence quality,position 8,10th percentile,33,33,0
+Per base sequence quality,position 8,90th percentile,37,37,0
+Per base sequence quality,position 9,mean quality,35.7909,35.7909,7.105e-15
+Per base sequence quality,position 9,median quality,37,37,0
+Per base sequence quality,position 9,lower quartile,37,37,0
+Per base sequence quality,position 9,upper quartile,37,37,0
+Per base sequence quality,position 9,10th percentile,33,33,0
+Per base sequence quality,position 9,90th percentile,37,37,0
+Per base sequence quality,position 10-11,mean quality,35.74331,35.74331,0
+Per base sequence quality,position 10-11,median quality,37,37,0
+Per base sequence quality,position 10-11,lower quartile,37,37,0
+Per base sequence quality,position 10-11,upper quartile,37,37,0
+Per base sequence quality,position 10-11,10th percentile,33,33,0
+Per base sequence quality,position 10-11,90th percentile,37,37,0
+Per base sequence quality,position 12-13,mean quality,35.73312,35.73312,0
+Per base sequence quality,position 12-13,median quality,37,37,0
+Per base sequence quality,position 12-13,lower quartile,37,37,0
+Per base sequence quality,position 12-13,upper quartile,37,37,0
+Per base sequence quality,position 12-13,10th percentile,33,33,0
+Per base sequence quality,position 12-13,90th percentile,37,37,0
+Per base sequence quality,position 14-15,mean quality,35.71843,35.71843,7.105e-15
+Per base sequence quality,position 14-15,median quality,37,37,0
+Per base sequence quality,position 14-15,lower quartile,37,37,0
+Per base sequence quality,position 14-15,upper quartile,37,37,0
+Per base sequence quality,position 14-15,10th percentile,33,33,0
+Per base sequence quality,position 14-15,90th percentile,37,37,0
+Per base sequence quality,position 16-17,mean quality,35.69836,35.69836,0
+Per base sequence quality,position 16-17,median quality,37,37,0
+Per base sequence quality,position 16-17,lower quartile,37,37,0
+Per base sequence quality,position 16-17,upper quartile,37,37,0
+Per base sequence quality,position 16-17,10th percentile,33,33,0
+Per base sequence quality,position 16-17,90th percentile,37,37,0
+Per base sequence quality,position 18-19,mean quality,35.6824,35.6824,0
+Per base sequence quality,position 18-19,median quality,37,37,0
+Per base sequence quality,position 18-19,lower quartile,37,37,0
+Per base sequence quality,position 18-19,upper quartile,37,37,0
+Per base sequence quality,position 18-19,10th percentile,33,33,0
+Per base sequence quality,position 18-19,90th percentile,37,37,0
+Per base sequence quality,position 20-21,mean quality,35.61659,35.61659,7.105e-15
+Per base sequence quality,position 20-21,median quality,37,37,0
+Per base sequence quality,position 20-21,lower quartile,37,37,0
+Per base sequence quality,position 20-21,upper quartile,37,37,0
+Per base sequence quality,position 20-21,10th percentile,33,33,0
+Per base sequence quality,position 20-21,90th percentile,37,37,0
+Per base sequence quality,position 22-23,mean quality,35.64177,35.64177,7.105e-15
+Per base sequence quality,position 22-23,median quality,37,37,0
+Per base sequence quality,position 22-23,lower quartile,37,37,0
+Per base sequence quality,position 22-23,upper quartile,37,37,0
+Per base sequence quality,position 22-23,10th percentile,33,33,0
+Per base sequence quality,position 22-23,90th percentile,37,37,0
+Per base sequence quality,position 24-25,mean quality,35.64424,35.64424,0
+Per base sequence quality,position 24-25,median quality,37,37,0
+Per base sequence quality,position 24-25,lower quartile,37,37,0
+Per base sequence quality,position 24-25,upper quartile,37,37,0
+Per base sequence quality,position 24-25,10th percentile,33,33,0
+Per base sequence quality,position 24-25,90th percentile,37,37,0
+Per base sequence quality,position 26-27,mean quality,35.61324,35.61324,0
+Per base sequence quality,position 26-27,median quality,37,37,0
+Per base sequence quality,position 26-27,lower quartile,37,37,0
+Per base sequence quality,position 26-27,upper quartile,37,37,0
+Per base sequence quality,position 26-27,10th percentile,33,33,0
+Per base sequence quality,position 26-27,90th percentile,37,37,0
+Per base sequence quality,position 28-29,mean quality,35.60229,35.60229,0
+Per base sequence quality,position 28-29,median quality,37,37,0
+Per base sequence quality,position 28-29,lower quartile,37,37,0
+Per base sequence quality,position 28-29,upper quartile,37,37,0
+Per base sequence quality,position 28-29,10th percentile,33,33,0
+Per base sequence quality,position 28-29,90th percentile,37,37,0
+Per base sequence quality,position 30-31,mean quality,35.57984,35.57984,0
+Per base sequence quality,position 30-31,median quality,37,37,0
+Per base sequence quality,position 30-31,lower quartile,37,37,0
+Per base sequence quality,position 30-31,upper quartile,37,37,0
+Per base sequence quality,position 30-31,10th percentile,33,33,0
+Per base sequence quality,position 30-31,90th percentile,37,37,0
+Per base sequence quality,position 32-33,mean quality,35.57551,35.57551,0
+Per base sequence quality,position 32-33,median quality,37,37,0
+Per base sequence quality,position 32-33,lower quartile,37,37,0
+Per base sequence quality,position 32-33,upper quartile,37,37,0
+Per base sequence quality,position 32-33,10th percentile,33,33,0
+Per base sequence quality,position 32-33,90th percentile,37,37,0
+Per base sequence quality,position 34-35,mean quality,35.58777,35.58777,0
+Per base sequence quality,position 34-35,median quality,37,37,0
+Per base sequence quality,position 34-35,lower quartile,37,37,0
+Per base sequence quality,position 34-35,upper quartile,37,37,0
+Per base sequence quality,position 34-35,10th percentile,33,33,0
+Per base sequence quality,position 34-35,90th percentile,37,37,0
+Per base sequence quality,position 36-37,mean quality,35.55632,35.55632,0
+Per base sequence quality,position 36-37,median quality,37,37,0
+Per base sequence quality,position 36-37,lower quartile,37,37,0
+Per base sequence quality,position 36-37,upper quartile,37,37,0
+Per base sequence quality,position 36-37,10th percentile,33,33,0
+Per base sequence quality,position 36-37,90th percentile,37,37,0
+Per base sequence quality,position 38-39,mean quality,35.54585,35.54585,0
+Per base sequence quality,position 38-39,median quality,37,37,0
+Per base sequence quality,position 38-39,lower quartile,37,37,0
+Per base sequence quality,position 38-39,upper quartile,37,37,0
+Per base sequence quality,position 38-39,10th percentile,33,33,0
+Per base sequence quality,position 38-39,90th percentile,37,37,0
+Per base sequence quality,position 40-41,mean quality,35.50055,35.50055,0
+Per base sequence quality,position 40-41,median quality,37,37,0
+Per base sequence quality,position 40-41,lower quartile,37,37,0
+Per base sequence quality,position 40-41,upper quartile,37,37,0
+Per base sequence quality,position 40-41,10th percentile,33,33,0
+Per base sequence quality,position 40-41,90th percentile,37,37,0
+Per base sequence quality,position 42-43,mean quality,35.49357,35.49357,0
+Per base sequence quality,position 42-43,median quality,37,37,0
+Per base sequence quality,position 42-43,lower quartile,37,37,0
+Per base sequence quality,position 42-43,upper quartile,37,37,0
+Per base sequence quality,position 42-43,10th percentile,33,33,0
+Per base sequence quality,position 42-43,90th percentile,37,37,0
+Per base sequence quality,position 44-45,mean quality,35.493,35.493,7.105e-15
+Per base sequence quality,position 44-45,median quality,37,37,0
+Per base sequence quality,position 44-45,lower quartile,37,37,0
+Per base sequence quality,position 44-45,upper quartile,37,37,0
+Per base sequence quality,position 44-45,10th percentile,33,33,0
+Per base sequence quality,position 44-45,90th percentile,37,37,0
+Per base sequence quality,position 46-47,mean quality,35.45379,35.45379,0
+Per base sequence quality,position 46-47,median quality,37,37,0
+Per base sequence quality,position 46-47,lower quartile,37,37,0
+Per base sequence quality,position 46-47,upper quartile,37,37,0
+Per base sequence quality,position 46-47,10th percentile,33,33,0
+Per base sequence quality,position 46-47,90th percentile,37,37,0
+Per base sequence quality,position 48-49,mean quality,35.45091,35.45091,0
+Per base sequence quality,position 48-49,median quality,37,37,0
+Per base sequence quality,position 48-49,lower quartile,37,37,0
+Per base sequence quality,position 48-49,upper quartile,37,37,0
+Per base sequence quality,position 48-49,10th percentile,33,33,0
+Per base sequence quality,position 48-49,90th percentile,37,37,0
+Per base sequence quality,position 50-51,mean quality,35.48571,35.48571,0
+Per base sequence quality,position 50-51,median quality,37,37,0
+Per base sequence quality,position 50-51,lower quartile,37,37,0
+Per base sequence quality,position 50-51,upper quartile,37,37,0
+Per base sequence quality,position 50-51,10th percentile,33,33,0
+Per base sequence quality,position 50-51,90th percentile,37,37,0
+Per base sequence quality,position 52-53,mean quality,35.43941,35.43941,7.105e-15
+Per base sequence quality,position 52-53,median quality,37,37,0
+Per base sequence quality,position 52-53,lower quartile,37,37,0
+Per base sequence quality,position 52-53,upper quartile,37,37,0
+Per base sequence quality,position 52-53,10th percentile,33,33,0
+Per base sequence quality,position 52-53,90th percentile,37,37,0
+Per base sequence quality,position 54-55,mean quality,35.42865,35.42865,0
+Per base sequence quality,position 54-55,median quality,37,37,0
+Per base sequence quality,position 54-55,lower quartile,37,37,0
+Per base sequence quality,position 54-55,upper quartile,37,37,0
+Per base sequence quality,position 54-55,10th percentile,33,33,0
+Per base sequence quality,position 54-55,90th percentile,37,37,0
+Per base sequence quality,position 56-57,mean quality,35.40738,35.40738,0
+Per base sequence quality,position 56-57,median quality,37,37,0
+Per base sequence quality,position 56-57,lower quartile,37,37,0
+Per base sequence quality,position 56-57,upper quartile,37,37,0
+Per base sequence quality,position 56-57,10th percentile,33,33,0
+Per base sequence quality,position 56-57,90th percentile,37,37,0
+Per base sequence quality,position 58-59,mean quality,35.4121,35.4121,7.105e-15
+Per base sequence quality,position 58-59,median quality,37,37,0
+Per base sequence quality,position 58-59,lower quartile,37,37,0
+Per base sequence quality,position 58-59,upper quartile,37,37,0
+Per base sequence quality,position 58-59,10th percentile,33,33,0
+Per base sequence quality,position 58-59,90th percentile,37,37,0
+Per base sequence quality,position 60-61,mean quality,35.35029,35.35029,0
+Per base sequence quality,position 60-61,median quality,37,37,0
+Per base sequence quality,position 60-61,lower quartile,37,37,0
+Per base sequence quality,position 60-61,upper quartile,37,37,0
+Per base sequence quality,position 60-61,10th percentile,33,33,0
+Per base sequence quality,position 60-61,90th percentile,37,37,0
+Per base sequence quality,position 62-63,mean quality,35.3732,35.3732,0
+Per base sequence quality,position 62-63,median quality,37,37,0
+Per base sequence quality,position 62-63,lower quartile,37,37,0
+Per base sequence quality,position 62-63,upper quartile,37,37,0
+Per base sequence quality,position 62-63,10th percentile,33,33,0
+Per base sequence quality,position 62-63,90th percentile,37,37,0
+Per base sequence quality,position 64-65,mean quality,35.36135,35.36135,0
+Per base sequence quality,position 64-65,median quality,37,37,0
+Per base sequence quality,position 64-65,lower quartile,37,37,0
+Per base sequence quality,position 64-65,upper quartile,37,37,0
+Per base sequence quality,position 64-65,10th percentile,33,33,0
+Per base sequence quality,position 64-65,90th percentile,37,37,0
+Per base sequence quality,position 66-67,mean quality,35.31963,35.31963,0
+Per base sequence quality,position 66-67,median quality,37,37,0
+Per base sequence quality,position 66-67,lower quartile,37,37,0
+Per base sequence quality,position 66-67,upper quartile,37,37,0
+Per base sequence quality,position 66-67,10th percentile,33,33,0
+Per base sequence quality,position 66-67,90th percentile,37,37,0
+Per base sequence quality,position 68-69,mean quality,35.29873,35.29873,7.105e-15
+Per base sequence quality,position 68-69,median quality,37,37,0
+Per base sequence quality,position 68-69,lower quartile,37,37,0
+Per base sequence quality,position 68-69,upper quartile,37,37,0
+Per base sequence quality,position 68-69,10th percentile,33,33,0
+Per base sequence quality,position 68-69,90th percentile,37,37,0
+Per base sequence quality,position 70-71,mean quality,35.32014,35.32014,0
+Per base sequence quality,position 70-71,median quality,37,37,0
+Per base sequence quality,position 70-71,lower quartile,37,37,0
+Per base sequence quality,position 70-71,upper quartile,37,37,0
+Per base sequence quality,position 70-71,10th percentile,33,33,0
+Per base sequence quality,position 70-71,90th percentile,37,37,0
+Per base sequence quality,position 72-73,mean quality,35.3023,35.3023,0
+Per base sequence quality,position 72-73,median quality,37,37,0
+Per base sequence quality,position 72-73,lower quartile,37,37,0
+Per base sequence quality,position 72-73,upper quartile,37,37,0
+Per base sequence quality,position 72-73,10th percentile,33,33,0
+Per base sequence quality,position 72-73,90th percentile,37,37,0
+Per base sequence quality,position 74-75,mean quality,35.24757,35.24757,7.105e-15
+Per base sequence quality,position 74-75,median quality,37,37,0
+Per base sequence quality,position 74-75,lower quartile,37,37,0
+Per base sequence quality,position 74-75,upper quartile,37,37,0
+Per base sequence quality,position 74-75,10th percentile,33,33,0
+Per base sequence quality,position 74-75,90th percentile,37,37,0
+Per base sequence quality,position 76-77,mean quality,35.17503,35.17503,0
+Per base sequence quality,position 76-77,median quality,37,37,0
+Per base sequence quality,position 76-77,lower quartile,37,37,0
+Per base sequence quality,position 76-77,upper quartile,37,37,0
+Per base sequence quality,position 76-77,10th percentile,33,33,0
+Per base sequence quality,position 76-77,90th percentile,37,37,0
+Per base sequence quality,position 78-79,mean quality,35.21589,35.21589,0
+Per base sequence quality,position 78-79,median quality,37,37,0
+Per base sequence quality,position 78-79,lower quartile,37,37,0
+Per base sequence quality,position 78-79,upper quartile,37,37,0
+Per base sequence quality,position 78-79,10th percentile,33,33,0
+Per base sequence quality,position 78-79,90th percentile,37,37,0
+Per base sequence quality,position 80-81,mean quality,35.18903,35.18903,0
+Per base sequence quality,position 80-81,median quality,37,37,0
+Per base sequence quality,position 80-81,lower quartile,37,37,0
+Per base sequence quality,position 80-81,upper quartile,37,37,0
+Per base sequence quality,position 80-81,10th percentile,33,33,0
+Per base sequence quality,position 80-81,90th percentile,37,37,0
+Per base sequence quality,position 82-83,mean quality,35.16216,35.16216,0
+Per base sequence quality,position 82-83,median quality,37,37,0
+Per base sequence quality,position 82-83,lower quartile,37,37,0
+Per base sequence quality,position 82-83,upper quartile,37,37,0
+Per base sequence quality,position 82-83,10th percentile,33,33,0
+Per base sequence quality,position 82-83,90th percentile,37,37,0
+Per base sequence quality,position 84-85,mean quality,35.14904,35.14904,7.105e-15
+Per base sequence quality,position 84-85,median quality,37,37,0
+Per base sequence quality,position 84-85,lower quartile,37,37,0
+Per base sequence quality,position 84-85,upper quartile,37,37,0
+Per base sequence quality,position 84-85,10th percentile,33,33,0
+Per base sequence quality,position 84-85,90th percentile,37,37,0
+Per base sequence quality,position 86-87,mean quality,35.09383,35.09383,7.105e-15
+Per base sequence quality,position 86-87,median quality,37,37,0
+Per base sequence quality,position 86-87,lower quartile,37,37,0
+Per base sequence quality,position 86-87,upper quartile,37,37,0
+Per base sequence quality,position 86-87,10th percentile,33,33,0
+Per base sequence quality,position 86-87,90th percentile,37,37,0
+Per base sequence quality,position 88-89,mean quality,35.10538,35.10538,0
+Per base sequence quality,position 88-89,median quality,37,37,0
+Per base sequence quality,position 88-89,lower quartile,37,37,0
+Per base sequence quality,position 88-89,upper quartile,37,37,0
+Per base sequence quality,position 88-89,10th percentile,33,33,0
+Per base sequence quality,position 88-89,90th percentile,37,37,0
+Per base sequence quality,position 90-91,mean quality,35.0638,35.0638,0
+Per base sequence quality,position 90-91,median quality,37,37,0
+Per base sequence quality,position 90-91,lower quartile,37,37,0
+Per base sequence quality,position 90-91,upper quartile,37,37,0
+Per base sequence quality,position 90-91,10th percentile,30,30,0
+Per base sequence quality,position 90-91,90th percentile,37,37,0
+Per base sequence quality,position 92-93,mean quality,35.04152,35.04152,7.105e-15
+Per base sequence quality,position 92-93,median quality,37,37,0
+Per base sequence quality,position 92-93,lower quartile,37,37,0
+Per base sequence quality,position 92-93,upper quartile,37,37,0
+Per base sequence quality,position 92-93,10th percentile,30,30,0
+Per base sequence quality,position 92-93,90th percentile,37,37,0
+Per base sequence quality,position 94-95,mean quality,35.01508,35.01508,7.105e-15
+Per base sequence quality,position 94-95,median quality,37,37,0
+Per base sequence quality,position 94-95,lower quartile,37,37,0
+Per base sequence quality,position 94-95,upper quartile,37,37,0
+Per base sequence quality,position 94-95,10th percentile,27,27,0
+Per base sequence quality,position 94-95,90th percentile,37,37,0
+Per base sequence quality,position 96-97,mean quality,34.93782,34.93782,0
+Per base sequence quality,position 96-97,median quality,37,37,0
+Per base sequence quality,position 96-97,lower quartile,37,37,0
+Per base sequence quality,position 96-97,upper quartile,37,37,0
+Per base sequence quality,position 96-97,10th percentile,27,27,0
+Per base sequence quality,position 96-97,90th percentile,37,37,0
+Per base sequence quality,position 98-99,mean quality,34.93574,34.93574,7.105e-15
+Per base sequence quality,position 98-99,median quality,37,37,0
+Per base sequence quality,position 98-99,lower quartile,37,37,0
+Per base sequence quality,position 98-99,upper quartile,37,37,0
+Per base sequence quality,position 98-99,10th percentile,27,27,0
+Per base sequence quality,position 98-99,90th percentile,37,37,0
+Per base sequence quality,position 100-101,mean quality,33.91357,33.91357,0
+Per base sequence quality,position 100-101,median quality,37,37,0
+Per base sequence quality,position 100-101,lower quartile,35,35,0
+Per base sequence quality,position 100-101,upper quartile,37,37,0
+Per base sequence quality,position 100-101,10th percentile,20.5,20.5,0
+Per base sequence quality,position 100-101,90th percentile,37,37,0
+Per base sequence content,position 1,G (%),49.44584484,49.44584484,0
+Per base sequence content,position 1,A (%),19.97359261,19.97359261,0
+Per base sequence content,position 1,T (%),5.563557796,5.563557796,8.882e-16
+Per base sequence content,position 1,C (%),25.01700476,25.01700476,0
+Per base sequence content,position 2,G (%),19.35838717,19.35838717,0
+Per base sequence content,position 2,A (%),15.57631153,15.57631153,0
+Per base sequence content,position 2,T (%),55.79311586,55.79311586,0
+Per base sequence content,position 2,C (%),9.272185444,9.272185444,0
+Per base sequence content,position 3,G (%),15.02150215,15.02150215,0
+Per base sequence content,position 3,A (%),25.65256526,25.65256526,0
+Per base sequence content,position 3,T (%),40.1580158,40.1580158,7.105e-15
+Per base sequence content,position 3,C (%),19.16791679,19.16791679,0
+Per base sequence content,position 4,G (%),22.27244545,22.27244545,0
+Per base sequence content,position 4,A (%),30.77461549,30.77461549,3.553e-15
+Per base sequence content,position 4,T (%),30.29860597,30.29860597,3.553e-15
+Per base sequence content,position 4,C (%),16.65433309,16.65433309,0
+Per base sequence content,position 5,G (%),26.66,26.66,0
+Per base sequence content,position 5,A (%),34.868,34.868,0
+Per base sequence content,position 5,T (%),25.456,25.456,0
+Per base sequence content,position 5,C (%),13.016,13.016,0
+Per base sequence content,position 6,G (%),18.02196483,18.02196483,0
+Per base sequence content,position 6,A (%),35.36177959,35.36177959,0
+Per base sequence content,position 6,T (%),28.33823441,28.33823441,0
+Per base sequence content,position 6,C (%),18.27802116,18.27802116,0
+Per base sequence content,position 7,G (%),15.44817927,15.44817927,0
+Per base sequence content,position 7,A (%),20.6022409,20.6022409,3.553e-15
+Per base sequence content,position 7,T (%),49.06962785,49.06962785,7.105e-15
+Per base sequence content,position 7,C (%),14.87995198,14.87995198,0
+Per base sequence content,position 8,G (%),16.49998,16.49998,0
+Per base sequence content,position 8,A (%),20.28043365,20.28043365,0
+Per base sequence content,position 8,T (%),39.47073649,39.47073649,0
+Per base sequence content,position 8,C (%),23.74884986,23.74884986,0
+Per base sequence content,position 9,G (%),19.14021085,19.14021085,0
+Per base sequence content,position 9,A (%),17.62387725,17.62387725,0
+Per base sequence content,position 9,T (%),39.87277201,39.87277201,0
+Per base sequence content,position 9,C (%),23.36313989,23.36313989,0
+Per base sequence content,position 10-11,G (%),23.49746995,23.49746995,3.553e-15
+Per base sequence content,position 10-11,A (%),29.77459549,29.77459549,0
+Per base sequence content,position 10-11,T (%),28.42256845,28.42256845,0
+Per base sequence content,position 10-11,C (%),18.30536611,18.30536611,0
+Per base sequence content,position 12-13,G (%),22.942,22.942,0
+Per base sequence content,position 12-13,A (%),22.384,22.384,0
+Per base sequence content,position 12-13,T (%),34.521,34.521,0
+Per base sequence content,position 12-13,C (%),20.153,20.153,0
+Per base sequence content,position 14-15,G (%),21.536,21.536,0
+Per base sequence content,position 14-15,A (%),26.813,26.813,0
+Per base sequence content,position 14-15,T (%),34.793,34.793,0
+Per base sequence content,position 14-15,C (%),16.858,16.858,0
+Per base sequence content,position 16-17,G (%),23.57570727,23.57570727,0
+Per base sequence content,position 16-17,A (%),26.00878026,26.00878026,0
+Per base sequence content,position 16-17,T (%),32.85498565,32.85498565,0
+Per base sequence content,position 16-17,C (%),17.56052682,17.56052682,0
+Per base sequence content,position 18-19,G (%),22.76432522,22.76432522,3.553e-15
+Per base sequence content,position 18-19,A (%),26.15997039,26.15997039,0
+Per base sequence content,position 18-19,T (%),32.67220772,32.67220772,0
+Per base sequence content,position 18-19,C (%),18.40349666,18.40349666,0
+Per base sequence content,position 20-21,G (%),22.24577966,22.24577966,0
+Per base sequence content,position 20-21,A (%),27.03416273,27.03416273,0
+Per base sequence content,position 20-21,T (%),33.56368509,33.56368509,0
+Per base sequence content,position 20-21,C (%),17.15637251,17.15637251,0
+Per base sequence content,position 22-23,G (%),21.964,21.964,0
+Per base sequence content,position 22-23,A (%),27.734,27.734,3.553e-15
+Per base sequence content,position 22-23,T (%),33.515,33.515,0
+Per base sequence content,position 22-23,C (%),16.787,16.787,0
+Per base sequence content,position 24-25,G (%),21.371,21.371,3.553e-15
+Per base sequence content,position 24-25,A (%),26.639,26.639,3.553e-15
+Per base sequence content,position 24-25,T (%),33.727,33.727,7.105e-15
+Per base sequence content,position 24-25,C (%),18.263,18.263,3.553e-15
+Per base sequence content,position 26-27,G (%),22.769,22.769,3.553e-15
+Per base sequence content,position 26-27,A (%),25.657,25.657,3.553e-15
+Per base sequence content,position 26-27,T (%),33.867,33.867,7.105e-15
+Per base sequence content,position 26-27,C (%),17.707,17.707,0
+Per base sequence content,position 28-29,G (%),22.34689388,22.34689388,0
+Per base sequence content,position 28-29,A (%),26.99207968,26.99207968,3.553e-15
+Per base sequence content,position 28-29,T (%),33.47633905,33.47633905,0
+Per base sequence content,position 28-29,C (%),17.18468739,17.18468739,0
+Per base sequence content,position 30-31,G (%),21.93709685,21.93709685,0
+Per base sequence content,position 30-31,A (%),25.54727736,25.54727736,0
+Per base sequence content,position 30-31,T (%),34.08570429,34.08570429,0
+Per base sequence content,position 30-31,C (%),18.4299215,18.4299215,3.553e-15
+Per base sequence content,position 32-33,G (%),22.53867616,22.53867616,0
+Per base sequence content,position 32-33,A (%),26.30578917,26.30578917,3.553e-15
+Per base sequence content,position 32-33,T (%),34.40603218,34.40603218,0
+Per base sequence content,position 32-33,C (%),16.74950249,16.74950249,0
+Per base sequence content,position 34-35,G (%),21.90065702,21.90065702,0
+Per base sequence content,position 34-35,A (%),26.6668,26.6668,0
+Per base sequence content,position 34-35,T (%),33.63800914,33.63800914,7.105e-15
+Per base sequence content,position 34-35,C (%),17.79453384,17.79453384,0
+Per base sequence content,position 36-37,G (%),21.74217422,21.74217422,0
+Per base sequence content,position 36-37,A (%),26.84268427,26.84268427,0
+Per base sequence content,position 36-37,T (%),33.31933193,33.31933193,0
+Per base sequence content,position 36-37,C (%),18.09580958,18.09580958,0
+Per base sequence content,position 38-39,G (%),21.773,21.773,0
+Per base sequence content,position 38-39,A (%),27.23,27.23,3.553e-15
+Per base sequence content,position 38-39,T (%),32.841,32.841,0
+Per base sequence content,position 38-39,C (%),18.156,18.156,0
+Per base sequence content,position 40-41,G (%),20.82441649,20.82441649,0
+Per base sequence content,position 40-41,A (%),27.78955579,27.78955579,0
+Per base sequence content,position 40-41,T (%),34.72969459,34.72969459,0
+Per base sequence content,position 40-41,C (%),16.65633313,16.65633313,0
+Per base sequence content,position 42-43,G (%),22.406,22.406,3.553e-15
+Per base sequence content,position 42-43,A (%),26.071,26.071,3.553e-15
+Per base sequence content,position 42-43,T (%),33.582,33.582,0
+Per base sequence content,position 42-43,C (%),17.941,17.941,0
+Per base sequence content,position 44-45,G (%),21.51907595,21.51907595,0
+Per base sequence content,position 44-45,A (%),26.20431022,26.20431022,3.553e-15
+Per base sequence content,position 44-45,T (%),33.66568328,33.66568328,0
+Per base sequence content,position 44-45,C (%),18.61093055,18.61093055,0
+Per base sequence content,position 46-47,G (%),23.25609305,23.25609305,0
+Per base sequence content,position 46-47,A (%),26.83641528,26.83641528,0
+Per base sequence content,position 46-47,T (%),32.46492184,32.46492184,0
+Per base sequence content,position 46-47,C (%),17.44256983,17.44256983,0
+Per base sequence content,position 48-49,G (%),21.87121871,21.87121871,0
+Per base sequence content,position 48-49,A (%),26.7402674,26.7402674,3.553e-15
+Per base sequence content,position 48-49,T (%),32.87932879,32.87932879,0
+Per base sequence content,position 48-49,C (%),18.50918509,18.50918509,0
+Per base sequence content,position 50-51,G (%),23.28423284,23.28423284,3.553e-15
+Per base sequence content,position 50-51,A (%),25.0202502,25.0202502,0
+Per base sequence content,position 50-51,T (%),34.31834318,34.31834318,0
+Per base sequence content,position 50-51,C (%),17.37717377,17.37717377,0
+Per base sequence content,position 52-53,G (%),22.85982879,22.85982879,0
+Per base sequence content,position 52-53,A (%),27.11916953,27.11916953,0
+Per base sequence content,position 52-53,T (%),33.58068645,33.58068645,7.105e-15
+Per base sequence content,position 52-53,C (%),16.44031523,16.44031523,3.553e-15
+Per base sequence content,position 54-55,G (%),22.38367151,22.38367151,3.553e-15
+Per base sequence content,position 54-55,A (%),28.00184006,28.00184006,0
+Per base sequence content,position 54-55,T (%),32.02896087,32.02896087,7.105e-15
+Per base sequence content,position 54-55,C (%),17.58552757,17.58552757,0
+Per base sequence content,position 56-57,G (%),22.15055054,22.15055054,0
+Per base sequence content,position 56-57,A (%),26.12582881,26.12582881,0
+Per base sequence content,position 56-57,T (%),32.69628874,32.69628874,0
+Per base sequence content,position 56-57,C (%),19.02733191,19.02733191,0
+Per base sequence content,position 58-59,G (%),22.69368081,22.69368081,3.553e-15
+Per base sequence content,position 58-59,A (%),27.03581107,27.03581107,3.553e-15
+Per base sequence content,position 58-59,T (%),33.6700101,33.6700101,0
+Per base sequence content,position 58-59,C (%),16.60049801,16.60049801,0
+Per base sequence content,position 60-61,G (%),23.13432836,23.13432836,0
+Per base sequence content,position 60-61,A (%),26.1013965,26.1013965,0
+Per base sequence content,position 60-61,T (%),31.40030411,31.40030411,3.553e-15
+Per base sequence content,position 60-61,C (%),19.36397103,19.36397103,0
+Per base sequence content,position 62-63,G (%),21.41349894,21.41349894,3.553e-15
+Per base sequence content,position 62-63,A (%),27.09189643,27.09189643,3.553e-15
+Per base sequence content,position 62-63,T (%),33.72036043,33.72036043,7.105e-15
+Per base sequence content,position 62-63,C (%),17.7742442,17.7742442,0
+Per base sequence content,position 64-65,G (%),23.51370541,23.51370541,3.553e-15
+Per base sequence content,position 64-65,A (%),27.00381011,27.00381011,3.553e-15
+Per base sequence content,position 64-65,T (%),32.299969,32.299969,0
+Per base sequence content,position 64-65,C (%),17.18251548,17.18251548,0
+Per base sequence content,position 66-67,G (%),22.235,22.235,0
+Per base sequence content,position 66-67,A (%),27.73,27.73,0
+Per base sequence content,position 66-67,T (%),31.899,31.899,0
+Per base sequence content,position 66-67,C (%),18.136,18.136,0
+Per base sequence content,position 68-69,G (%),21.805,21.805,0
+Per base sequence content,position 68-69,A (%),26.141,26.141,0
+Per base sequence content,position 68-69,T (%),33.497,33.497,0
+Per base sequence content,position 68-69,C (%),18.557,18.557,3.553e-15
+Per base sequence content,position 70-71,G (%),22.263,22.263,3.553e-15
+Per base sequence content,position 70-71,A (%),28.003,28.003,0
+Per base sequence content,position 70-71,T (%),32.559,32.559,0
+Per base sequence content,position 70-71,C (%),17.175,17.175,0
+Per base sequence content,position 72-73,G (%),22.01798162,22.01798162,0
+Per base sequence content,position 72-73,A (%),26.87141843,26.87141843,0
+Per base sequence content,position 72-73,T (%),32.85095659,32.85095659,0
+Per base sequence content,position 72-73,C (%),18.25964337,18.25964337,3.553e-15
+Per base sequence content,position 74-75,G (%),21.17505875,21.17505875,0
+Per base sequence content,position 74-75,A (%),26.44832242,26.44832242,0
+Per base sequence content,position 74-75,T (%),35.27876394,35.27876394,0
+Per base sequence content,position 74-75,C (%),17.09785489,17.09785489,0
+Per base sequence content,position 76-77,G (%),22.743,22.743,0
+Per base sequence content,position 76-77,A (%),26.595,26.595,3.553e-15
+Per base sequence content,position 76-77,T (%),32.916,32.916,7.105e-15
+Per base sequence content,position 76-77,C (%),17.746,17.746,3.553e-15
+Per base sequence content,position 78-79,G (%),22.63784843,22.63784843,0
+Per base sequence content,position 78-79,A (%),26.53551104,26.53551104,0
+Per base sequence content,position 78-79,T (%),32.70956063,32.70956063,0
+Per base sequence content,position 78-79,C (%),18.1170799,18.1170799,3.553e-15
+Per base sequence content,position 80-81,G (%),22.66972037,22.66972037,3.553e-15
+Per base sequence content,position 80-81,A (%),26.38816658,26.38816658,0
+Per base sequence content,position 80-81,T (%),33.44401328,33.44401328,0
+Per base sequence content,position 80-81,C (%),17.49809977,17.49809977,0
+Per base sequence content,position 82-83,G (%),23.17569527,23.17569527,3.553e-15
+Per base sequence content,position 82-83,A (%),27.32281968,27.32281968,0
+Per base sequence content,position 82-83,T (%),32.15396462,32.15396462,0
+Per base sequence content,position 82-83,C (%),17.34752043,17.34752043,3.553e-15
+Per base sequence content,position 84-85,G (%),22.05276422,22.05276422,3.553e-15
+Per base sequence content,position 84-85,A (%),26.26910153,26.26910153,3.553e-15
+Per base sequence content,position 84-85,T (%),33.88571086,33.88571086,0
+Per base sequence content,position 84-85,C (%),17.79242339,17.79242339,0
+Per base sequence content,position 86-87,G (%),21.995,21.995,0
+Per base sequence content,position 86-87,A (%),26.696,26.696,3.553e-15
+Per base sequence content,position 86-87,T (%),32.318,32.318,7.105e-15
+Per base sequence content,position 86-87,C (%),18.991,18.991,0
+Per base sequence content,position 88-89,G (%),21.743,21.743,3.553e-15
+Per base sequence content,position 88-89,A (%),26.599,26.599,0
+Per base sequence content,position 88-89,T (%),33.082,33.082,0
+Per base sequence content,position 88-89,C (%),18.576,18.576,0
+Per base sequence content,position 90-91,G (%),22.11044221,22.11044221,0
+Per base sequence content,position 90-91,A (%),26.42352847,26.42352847,0
+Per base sequence content,position 90-91,T (%),33.22166443,33.22166443,0
+Per base sequence content,position 90-91,C (%),18.24436489,18.24436489,0
+Per base sequence content,position 92-93,G (%),22.466674,22.466674,0
+Per base sequence content,position 92-93,A (%),26.43179295,26.43179295,0
+Per base sequence content,position 92-93,T (%),31.73295199,31.73295199,0
+Per base sequence content,position 92-93,C (%),19.36858106,19.36858106,0
+Per base sequence content,position 94-95,G (%),22.57712886,22.57712886,0
+Per base sequence content,position 94-95,A (%),27.51637582,27.51637582,0
+Per base sequence content,position 94-95,T (%),32.53662683,32.53662683,7.105e-15
+Per base sequence content,position 94-95,C (%),17.36986849,17.36986849,3.553e-15
+Per base sequence content,position 96-97,G (%),22.15010751,22.15010751,0
+Per base sequence content,position 96-97,A (%),27.18735937,27.18735937,3.553e-15
+Per base sequence content,position 96-97,T (%),32.23261163,32.23261163,0
+Per base sequence content,position 96-97,C (%),18.4299215,18.4299215,3.553e-15
+Per base sequence content,position 98-99,G (%),22.173,22.173,3.553e-15
+Per base sequence content,position 98-99,A (%),27.164,27.164,3.553e-15
+Per base sequence content,position 98-99,T (%),32.102,32.102,7.105e-15
+Per base sequence content,position 98-99,C (%),18.561,18.561,0
+Per base sequence content,position 100-101,G (%),23.176,23.176,0
+Per base sequence content,position 100-101,A (%),28.574,28.574,3.553e-15
+Per base sequence content,position 100-101,T (%),30.939,30.939,0
+Per base sequence content,position 100-101,C (%),17.311,17.311,0
+Per base N content,position 1,N (%),0.028,0.028,3.469e-18
+Per base N content,position 2,N (%),0.002,0.002,0
+Per base N content,position 3,N (%),0.01,0.01,0
+Per base N content,position 4,N (%),0.002,0.002,0
+Per base N content,position 5,N (%),0,0,0
+Per base N content,position 6,N (%),0.022,0.022,3.469e-18
+Per base N content,position 7,N (%),0.04,0.04,0
+Per base N content,position 8,N (%),0.012,0.012,0
+Per base N content,position 9,N (%),0.022,0.022,3.469e-18
+Per base N content,position 10-11,N (%),0.002,0.002,0
+Per base N content,position 12-13,N (%),0,0,0
+Per base N content,position 14-15,N (%),0,0,0
+Per base N content,position 16-17,N (%),0.003,0.003,0
+Per base N content,position 18-19,N (%),0.019,0.019,0
+Per base N content,position 20-21,N (%),0.008,0.008,0
+Per base N content,position 22-23,N (%),0,0,0
+Per base N content,position 24-25,N (%),0,0,0
+Per base N content,position 26-27,N (%),0,0,0
+Per base N content,position 28-29,N (%),0.004,0.004,0
+Per base N content,position 30-31,N (%),0.005,0.005,0
+Per base N content,position 32-33,N (%),0.003,0.003,0
+Per base N content,position 34-35,N (%),0.003,0.003,0
+Per base N content,position 36-37,N (%),0.01,0.01,0
+Per base N content,position 38-39,N (%),0,0,0
+Per base N content,position 40-41,N (%),0.002,0.002,0
+Per base N content,position 42-43,N (%),0,0,0
+Per base N content,position 44-45,N (%),0.005,0.005,0
+Per base N content,position 46-47,N (%),0.009,0.009,1.735e-18
+Per base N content,position 48-49,N (%),0.001,0.001,0
+Per base N content,position 50-51,N (%),0.001,0.001,0
+Per base N content,position 52-53,N (%),0.008,0.008,0
+Per base N content,position 54-55,N (%),0.003,0.003,0
+Per base N content,position 56-57,N (%),0.007,0.007,8.674e-19
+Per base N content,position 58-59,N (%),0.003,0.003,0
+Per base N content,position 60-61,N (%),0.036,0.036,6.939e-18
+Per base N content,position 62-63,N (%),0.007,0.007,8.674e-19
+Per base N content,position 64-65,N (%),0.003,0.003,0
+Per base N content,position 66-67,N (%),0,0,0
+Per base N content,position 68-69,N (%),0,0,0
+Per base N content,position 70-71,N (%),0,0,0
+Per base N content,position 72-73,N (%),0.009,0.009,1.735e-18
+Per base N content,position 74-75,N (%),0.005,0.005,0
+Per base N content,position 76-77,N (%),0,0,0
+Per base N content,position 78-79,N (%),0.017,0.017,0
+Per base N content,position 80-81,N (%),0.012,0.012,0
+Per base N content,position 82-83,N (%),0.003,0.003,0
+Per base N content,position 84-85,N (%),0.008,0.008,0
+Per base N content,position 86-87,N (%),0,0,0
+Per base N content,position 88-89,N (%),0,0,0
+Per base N content,position 90-91,N (%),0.002,0.002,0
+Per base N content,position 92-93,N (%),0.003,0.003,0
+Per base N content,position 94-95,N (%),0.005,0.005,0
+Per base N content,position 96-97,N (%),0.005,0.005,0
+Per base N content,position 98-99,N (%),0,0,0
+Per base N content,position 100-101,N (%),0,0,0
+Per sequence GC content,GC 0%,count,1,1,0
+Per sequence GC content,GC 1%,count,0.5,0.5,0
+Per sequence GC content,GC 2%,count,0.5,0.5,0
+Per sequence GC content,GC 3%,count,0.5,0.5,0
+Per sequence GC content,GC 6%,count,0.5,0.5,0
+Per sequence GC content,GC 7%,count,1,1,0
+Per sequence GC content,GC 8%,count,0.5,0.5,0
+Per sequence GC content,GC 10%,count,0.5,0.5,0
+Per sequence GC content,GC 11%,count,0.5,0.5,0
+Per sequence GC content,GC 12%,count,1,1,0
+Per sequence GC content,GC 13%,count,1.5,1.5,0
+Per sequence GC content,GC 14%,count,7.5,7.5,0
+Per sequence GC content,GC 15%,count,17,17,0
+Per sequence GC content,GC 16%,count,21,21,0
+Per sequence GC content,GC 17%,count,27,27,0
+Per sequence GC content,GC 18%,count,31.5,31.5,0
+Per sequence GC content,GC 19%,count,44,44,0
+Per sequence GC content,GC 20%,count,59.5,59.5,0
+Per sequence GC content,GC 21%,count,37,37,0
+Per sequence GC content,GC 22%,count,27,27,0
+Per sequence GC content,GC 23%,count,38,38,0
+Per sequence GC content,GC 24%,count,50,50,0
+Per sequence GC content,GC 25%,count,88.5,88.5,0
+Per sequence GC content,GC 26%,count,167.5,167.5,0
+Per sequence GC content,GC 27%,count,297,297,0
+Per sequence GC content,GC 28%,count,424.5,424.5,0
+Per sequence GC content,GC 29%,count,591,591,0
+Per sequence GC content,GC 30%,count,795,795,0
+Per sequence GC content,GC 31%,count,1055,1055,0
+Per sequence GC content,GC 32%,count,1419.5,1419.5,0
+Per sequence GC content,GC 33%,count,1498,1498,0
+Per sequence GC content,GC 34%,count,1435,1435,0
+Per sequence GC content,GC 35%,count,1638,1638,0
+Per sequence GC content,GC 36%,count,2233,2233,0
+Per sequence GC content,GC 37%,count,2752.5,2752.5,0
+Per sequence GC content,GC 38%,count,2741,2741,0
+Per sequence GC content,GC 39%,count,2775.5,2775.5,0
+Per sequence GC content,GC 40%,count,2777.5,2777.5,0
+Per sequence GC content,GC 41%,count,2971.5,2971.5,0
+Per sequence GC content,GC 42%,count,3370,3370,0
+Per sequence GC content,GC 43%,count,3308.5,3308.5,0
+Per sequence GC content,GC 44%,count,2984,2984,0
+Per sequence GC content,GC 45%,count,2730.5,2730.5,0
+Per sequence GC content,GC 46%,count,2681.5,2681.5,0
+Per sequence GC content,GC 47%,count,2429,2429,0
+Per sequence GC content,GC 48%,count,1886,1886,0
+Per sequence GC content,GC 49%,count,1391,1391,0
+Per sequence GC content,GC 50%,count,970.5,970.5,0
+Per sequence GC content,GC 51%,count,634.5,634.5,0
+Per sequence GC content,GC 52%,count,393,393,0
+Per sequence GC content,GC 53%,count,302,302,0
+Per sequence GC content,GC 54%,count,250.5,250.5,0
+Per sequence GC content,GC 55%,count,216.5,216.5,0
+Per sequence GC content,GC 56%,count,207,207,0
+Per sequence GC content,GC 57%,count,117.5,117.5,0
+Per sequence GC content,GC 58%,count,38.5,38.5,0
+Per sequence GC content,GC 59%,count,14.5,14.5,0
+Per sequence GC content,GC 60%,count,8,8,0
+Per sequence GC content,GC 61%,count,9.5,9.5,0
+Per sequence GC content,GC 62%,count,9,9,0
+Per sequence GC content,GC 63%,count,10,10,0
+Per sequence GC content,GC 64%,count,8.5,8.5,0
+Per sequence GC content,GC 65%,count,2,2,0
+Per sequence GC content,GC 68%,count,0.5,0.5,0
+Per sequence GC content,GC 69%,count,0.5,0.5,0

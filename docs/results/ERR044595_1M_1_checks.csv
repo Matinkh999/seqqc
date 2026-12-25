@@ -1,0 +1,13 @@
+check,result,largest_difference,allowed,where
+total sequences,EXACT,0,0,"FastQC 1000000, seqqc 1000000"
+sequence length,EXACT,0,0,"FastQC 75, seqqc 75-75"
+overall GC%,EXACT,0,1,"FastQC 33, seqqc 33.03"
+mean quality,EXACT,7.1054274e-15,0.1,no difference
+median quality,EXACT,0,1,no difference
+lower quartile,EXACT,0,1,no difference
+upper quartile,EXACT,0,1,no difference
+10th percentile,EXACT,0,1,no difference
+90th percentile,EXACT,0,1,no difference
+base content (%),EXACT,7.1054274e-15,0.5,no difference
+N content (%),EXACT,1.7347235e-18,0.5,no difference
+GC distribution (FastQC model),EXACT,0,0.01,no difference

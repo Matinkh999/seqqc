@@ -1,0 +1,369 @@
+$ seqqc --version
+exit code 0 (expected 0): OK
+
+seqqc 0.1.0
+
+----------------------------------------------------------------------
+
+$ seqqc -h
+exit code 0 (expected 0): OK
+
+usage: seqqc [-h] [--version] command ...
+
+Quality control for DNA sequencing data (FASTQ / FASTA).
+
+positional arguments:
+  command
+    fastq     quality report of a FASTQ file
+    fasta     length and GC% of every sequence of a FASTA file
+    compare   compare seqqc with the data file written by FastQC
+    benchmark
+              run time and peak memory on files of different sizes
+
+options:
+  -h, --help  show this help message and exit
+  --version   show program's version number and exit
+
+----------------------------------------------------------------------
+
+$ seqqc fastq -h
+exit code 0 (expected 0): OK
+
+usage: seqqc fastq [-h] [--offset {33,64}] [--out-dir DIR] [--per-read CSV]
+                   [--show N]
+                   fastq
+
+positional arguments:
+  fastq             FASTQ file (.fastq, .fq; .gz is fine)
+
+options:
+  -h, --help        show this help message and exit
+  --offset {33,64}  Phred offset of the quality characters (default: 33)
+  --out-dir DIR     write the numeric results as CSV files into this directory
+  --per-read CSV    also write the mean Phred score of every read to this CSV
+                    file
+  --show N          print the mean Phred score of the first N reads (default:
+                    5)
+
+----------------------------------------------------------------------
+
+$ seqqc fasta -h
+exit code 0 (expected 0): OK
+
+usage: seqqc fasta [-h] fasta
+
+positional arguments:
+  fasta       FASTA file (.fasta, .fa, .fna; .gz is fine)
+
+options:
+  -h, --help  show this help message and exit
+
+----------------------------------------------------------------------
+
+$ seqqc compare -h
+exit code 0 (expected 0): OK
+
+usage: seqqc compare [-h] [--offset {33,64}] [--out CSV] [--details CSV]
+                     [--report MD]
+                     fastq fastqc
+
+positional arguments:
+  fastq             the FASTQ file that FastQC analysed
+  fastqc            fastqc_data.txt, or the *_fastqc.zip file that contains it
+
+options:
+  -h, --help        show this help message and exit
+  --offset {33,64}  Phred offset of the quality characters (default: 33)
+  --out CSV         also write the table of checks to this CSV file
+  --details CSV     write every compared number (FastQC, seqqc, difference) to
+                    this CSV file
+  --report MD       write a full report (Markdown) with the results and the
+                    explanation of differences
+
+----------------------------------------------------------------------
+
+$ seqqc benchmark -h
+exit code 0 (expected 0): OK
+
+usage: seqqc benchmark [-h] [--reads N [N ...]] [--offset {33,64}]
+                       [--out FILE]
+                       [files ...]
+
+positional arguments:
+  files              FASTQ files to benchmark (use files of different sizes)
+
+options:
+  -h, --help         show this help message and exit
+  --reads N [N ...]  also benchmark synthetic files with N reads each
+  --offset {33,64}   Phred offset of the quality characters (default: 33)
+  --out FILE         write the table to this file
+
+----------------------------------------------------------------------
+
+$ seqqc fastq tests/data/sample_dna_reads.fastq
+exit code 0 (expected 0): OK
+
+file                : sample_dna_reads.fastq
+reads               : 10
+bases               : 500
+read length         : mean 50.0 (min 50, max 50)
+mean Phred (bases)  : 35.70
+mean Phred per read : min 20.00 / mean 35.70 / max 40.00
+Q20 (Q >= 20)       : 100.00 %
+Q30 (Q >= 30)       : 80.00 %
+GC content (bases)  : 45.64 %
+GC% per read        : mean 44.00 / sd 15.80
+N bases             : 18 (3.60 %)
+read positions      : 50
+
+first 5 reads
+read_id           length  mean_Phred
+READ_001              50       40.00
+READ_002              50       39.00
+READ_003              50       20.00
+READ_004              50       40.00
+READ_005              50       40.00
+
+----------------------------------------------------------------------
+
+$ seqqc fastq tests/data/sample_dna_reads.fastq --out-dir docs/results/sample_results
+exit code 0 (expected 0): OK
+
+file                : sample_dna_reads.fastq
+reads               : 10
+bases               : 500
+read length         : mean 50.0 (min 50, max 50)
+mean Phred (bases)  : 35.70
+mean Phred per read : min 20.00 / mean 35.70 / max 40.00
+Q20 (Q >= 20)       : 100.00 %
+Q30 (Q >= 30)       : 80.00 %
+GC content (bases)  : 45.64 %
+GC% per read        : mean 44.00 / sd 15.80
+N bases             : 18 (3.60 %)
+read positions      : 50
+
+first 5 reads
+read_id           length  mean_Phred
+READ_001              50       40.00
+READ_002              50       39.00
+READ_003              50       20.00
+READ_004              50       40.00
+READ_005              50       40.00
+
+CSV files in /home/claude/work/seqqc/docs/results/sample_results:
+  summary.csv
+  read_lengths.csv
+  gc_distribution.csv
+  per_position_quality.csv
+  per_position_bases.csv
+
+----------------------------------------------------------------------
+
+$ seqqc fastq tests/data/sample_dna_reads.fastq --per-read docs/results/sample_per_read.csv --show 3
+exit code 0 (expected 0): OK
+
+file                : sample_dna_reads.fastq
+reads               : 10
+bases               : 500
+read length         : mean 50.0 (min 50, max 50)
+mean Phred (bases)  : 35.70
+mean Phred per read : min 20.00 / mean 35.70 / max 40.00
+Q20 (Q >= 20)       : 100.00 %
+Q30 (Q >= 30)       : 80.00 %
+GC content (bases)  : 45.64 %
+GC% per read        : mean 44.00 / sd 15.80
+N bases             : 18 (3.60 %)
+read positions      : 50
+
+first 3 reads
+read_id           length  mean_Phred
+READ_001              50       40.00
+READ_002              50       39.00
+READ_003              50       20.00
+
+----------------------------------------------------------------------
+
+$ seqqc fastq tests/data/tiny.fastq
+exit code 0 (expected 0): OK
+
+file                : tiny.fastq
+reads               : 5
+bases               : 60
+read length         : mean 12.0 (min 12, max 12)
+mean Phred (bases)  : 33.02
+mean Phred per read : min 25.33 / mean 33.02 / max 40.00
+Q20 (Q >= 20)       : 83.33 %
+Q30 (Q >= 30)       : 80.00 %
+GC content (bases)  : 46.55 %
+GC% per read        : mean 45.20 / sd 13.61
+N bases             : 2 (3.33 %)
+read positions      : 12
+
+first 5 reads
+read_id           length  mean_Phred
+read1                 12       32.92
+read2                 12       40.00
+read3                 12       33.33
+read4                 12       25.33
+read5                 12       33.50
+
+----------------------------------------------------------------------
+
+$ seqqc fasta tests/data/tiny.fasta
+exit code 0 (expected 0): OK
+
+sequence                length      GC%
+seq1                        20    35.00
+seq2                         8     0.00
+TOTAL                       28    25.00
+
+----------------------------------------------------------------------
+
+$ seqqc fastq no_such_file.fastq
+exit code 1 (expected 1): OK
+
+error: [Errno 2] No such file or directory: 'no_such_file.fastq'
+
+----------------------------------------------------------------------
+
+$ seqqc fastq tests/data/sample_dna_reads.fastq --offset 64
+exit code 1 (expected 1): OK
+
+error: record 3 (line 9): the quality string contains a character outside the valid range for offset 64
+
+----------------------------------------------------------------------
+
+$ seqqc fastq data/SRR6357070_1.fastq.gz --out-dir docs/results/SRR6357070_1_results --show 3
+exit code 0 (expected 0): OK
+
+file                : SRR6357070_1.fastq.gz
+reads               : 50,000
+bases               : 5,050,000
+read length         : mean 101.0 (min 101, max 101)
+mean Phred (bases)  : 35.21
+mean Phred per read : min 15.86 / mean 35.21 / max 36.80
+Q20 (Q >= 20)       : 95.70 %
+Q30 (Q >= 30)       : 91.68 %
+GC content (bases)  : 40.25 %
+GC% per read        : mean 40.61 / sd 6.23
+N bases             : 280 (0.01 %)
+read positions      : 101
+
+first 3 reads
+read_id           length  mean_Phred
+SRR6357070.25017281     101       36.60
+SRR6357070.6710070     101       36.76
+SRR6357070.5843839     101       36.80
+
+CSV files in /home/claude/work/seqqc/docs/results/SRR6357070_1_results:
+  summary.csv
+  read_lengths.csv
+  gc_distribution.csv
+  per_position_quality.csv
+  per_position_bases.csv
+
+----------------------------------------------------------------------
+
+$ seqqc compare data/SRR6357070_1.fastq.gz data/SRR6357070_1_fastqc.zip --out docs/results/SRR6357070_1_checks.csv --details docs/results/SRR6357070_1_details.csv --report docs/results/SRR6357070_1_report.md
+exit code 0 (expected 0 or 1): OK
+
+check                           result     difference  allowed   where
+total sequences                 EXACT               0        0   FastQC 50000, seqqc 50000
+sequence length                 EXACT               0        0   FastQC 101, seqqc 101-101
+overall GC%                     EXACT               0        1   FastQC 40, seqqc 40.25
+mean quality                    EXACT       7.105e-15      0.1   no difference
+median quality                  EXACT               0        1   no difference
+lower quartile                  EXACT               0        1   no difference
+upper quartile                  EXACT               0        1   no difference
+10th percentile                 EXACT               0        1   no difference
+90th percentile                 EXACT               0        1   no difference
+base content (%)                EXACT       7.105e-15      0.5   no difference
+N content (%)                   EXACT       6.939e-18      0.5   no difference
+GC distribution (FastQC model)  EXACT               0     0.01   no difference
+
+all checks passed (12 of 12 exactly equal)
+
+----------------------------------------------------------------------
+
+$ seqqc fastq data/ERR044595_1M_1.fastq.gz --out-dir docs/results/ERR044595_1M_1_results --show 3
+exit code 0 (expected 0): OK
+
+file                : ERR044595_1M_1.fastq.gz
+reads               : 1,000,000
+bases               : 75,000,000
+read length         : mean 75.0 (min 75, max 75)
+mean Phred (bases)  : 38.35
+mean Phred per read : min 10.97 / mean 38.35 / max 40.32
+Q20 (Q >= 20)       : 98.59 %
+Q30 (Q >= 30)       : 96.38 %
+GC content (bases)  : 33.03 %
+GC% per read        : mean 33.03 / sd 6.83
+N bases             : 3,346 (0.00 %)
+read positions      : 75
+
+first 3 reads
+read_id           length  mean_Phred
+ERR044595.1           75       39.79
+ERR044595.1188960      75       40.03
+ERR044595.1794060      75       38.93
+
+CSV files in /home/claude/work/seqqc/docs/results/ERR044595_1M_1_results:
+  summary.csv
+  read_lengths.csv
+  gc_distribution.csv
+  per_position_quality.csv
+  per_position_bases.csv
+
+----------------------------------------------------------------------
+
+$ seqqc compare data/ERR044595_1M_1.fastq.gz data/ERR044595_1M_1_fastqc.zip --out docs/results/ERR044595_1M_1_checks.csv --details docs/results/ERR044595_1M_1_details.csv --report docs/results/ERR044595_1M_1_report.md
+exit code 0 (expected 0 or 1): OK
+
+check                           result     difference  allowed   where
+total sequences                 EXACT               0        0   FastQC 1000000, seqqc 1000000
+sequence length                 EXACT               0        0   FastQC 75, seqqc 75-75
+overall GC%                     EXACT               0        1   FastQC 33, seqqc 33.03
+mean quality                    EXACT       7.105e-15      0.1   no difference
+median quality                  EXACT               0        1   no difference
+lower quartile                  EXACT               0        1   no difference
+upper quartile                  EXACT               0        1   no difference
+10th percentile                 EXACT               0        1   no difference
+90th percentile                 EXACT               0        1   no difference
+base content (%)                EXACT       7.105e-15      0.5   no difference
+N content (%)                   EXACT       1.735e-18      0.5   no difference
+GC distribution (FastQC model)  EXACT               0     0.01   no difference
+
+all checks passed (12 of 12 exactly equal)
+
+----------------------------------------------------------------------
+
+$ seqqc compare data/SRR6357070_1.fastq.gz data/ERR044595_1M_1_fastqc.zip
+exit code 1 (expected 1): OK
+
+check                           result     difference  allowed   where
+total sequences                 FAIL          9.5e+05        0   FastQC 1000000, seqqc 50000
+sequence length                 FAIL               52        0   FastQC 75, seqqc 101-101
+overall GC%                     FAIL                7        1   FastQC 33, seqqc 40.25
+mean quality                    FAIL            4.412      0.1   position 4
+median quality                  FAIL                4        1   position 4
+lower quartile                  FAIL                4        1   position 4
+upper quartile                  FAIL                4        1   position 4
+10th percentile                 FAIL                7        1   position 75
+90th percentile                 FAIL                4        1   position 4
+base content (%)                FAIL            29.57      0.5   base G, position 1
+N content (%)                   PASS           0.2258      0.5   position 4
+GC distribution (FastQC model)  FAIL         8.04e+04     0.01   GC 33%
+
+FAILED: total sequences, sequence length, overall GC%, mean quality, median quality, lower quartile, upper quartile, 10th percentile, 90th percentile, base content (%), GC distribution (FastQC model)
+
+----------------------------------------------------------------------
+
+$ seqqc fasta data/B_fragilis_genome.fna.gz
+exit code 0 (expected 0): OK
+
+sequence                length      GC%
+NZ_CP069563.1        5,150,703    43.22
+NZ_CP069564.1           98,235    42.70
+TOTAL                5,248,938    43.21
+
+----------------------------------------------------------------------
