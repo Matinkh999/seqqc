@@ -1,3 +1,4 @@
+import math
 import random
 from collections import Counter
 from pathlib import Path
@@ -6,7 +7,7 @@ import pytest
 
 from seqqc.io import FastqRecord, read_fastq
 from seqqc.metrics.base import get_registered_metrics
-from seqqc.metrics.gc_content import GCContent
+from seqqc.metrics.gc_content import GCContent, fastqc_gc_distribution, fastqc_truncate_length
 from seqqc.metrics.per_position import (
     PerPositionBases,
     PerPositionQuality,
@@ -250,3 +251,86 @@ def test_read_quality_metric_wraps_the_accumulator():
     assert result["mean_phred"] == pytest.approx(35.7)
     assert (result["q20_percent"], result["q30_percent"]) == (100.0, 80.0)
     assert metric.last_mean == 39.0           # the last read of the sample is made of 'H' (Q39)
+
+
+# ---- FastQC's rule for a group of positions ------------------------------------------------
+
+
+def test_group_mean_is_the_average_of_the_position_means_not_the_pooled_mean():
+    metric = PerPositionQuality()
+    for _ in range(150):
+        metric.update(rec("AC", "II"))       # Q40, Q40
+    for _ in range(150):
+        metric.update(rec("A", "5"))         # Q20
+    assert metric.stats(1)["mean"] == pytest.approx(30.0)          # 150 x 40 and 150 x 20
+    assert metric.stats(2)["mean"] == pytest.approx(40.0)
+    assert metric.fastqc_stats(1, 2)["mean"] == pytest.approx(35.0)  # the average of 30 and 40
+    assert metric.stats(1, 2)["mean"] == pytest.approx(100 / 3)      # the pooled mean is different
+
+
+def test_percentiles_exist_only_for_positions_with_more_than_100_bases():
+    metric = PerPositionQuality()
+    for _ in range(100):
+        metric.update(rec("A", "I"))
+    assert math.isnan(metric.fastqc_stats(1)["median"])            # exactly 100 bases: FastQC gives NaN
+    assert metric.fastqc_stats(1)["mean"] == pytest.approx(40.0)
+    metric.update(rec("A", "I"))
+    assert metric.fastqc_stats(1)["median"] == 40.0                # 101 bases
+
+
+def test_a_group_averages_the_percentiles_of_the_positions_that_count():
+    metric = PerPositionQuality()
+    for _ in range(170):
+        metric.update(rec("AAA", "III"))     # Q40 at positions 1 to 3
+    for _ in range(30):
+        metric.update(rec("AAAA", "5555"))   # Q20 at positions 1 to 4
+    # position 3: 200 bases (170 x Q40, 30 x Q20): mean 37, the 100th smallest value is 40 -> median 40
+    # position 4: only 30 bases (all Q20): mean 20, FastQC gives no percentiles
+    stats = metric.fastqc_stats(3, 4)
+    assert stats["mean"] == pytest.approx((37.0 + 20.0) / 2)       # average of the two position means
+    assert stats["median"] == pytest.approx(40.0)                  # only position 3 has more than 100 bases
+    assert math.isnan(metric.fastqc_stats(4)["median"])
+
+
+def test_a_range_past_the_longest_read_is_empty():
+    metric = feed(PerPositionQuality(), TINY)
+    assert math.isnan(metric.fastqc_stats(20, 25)["mean"])
+
+
+# ---- FastQC's GC model ----------------------------------------------------------------------
+
+def test_the_length_used_for_the_gc_curve():
+    assert [fastqc_truncate_length(n) for n in (50, 100, 101, 150, 250, 1000, 1001, 2500)] == [50, 100, 100, 100, 200, 1000, 1000, 2000]
+
+
+def test_gc_model_for_reads_of_100_bases_spreads_a_read_over_two_percentages():
+    curve = fastqc_gc_distribution({(100, 50): 1})
+    assert {i: v for i, v in enumerate(curve) if v} == {50: 0.5, 51: 0.5}
+
+
+def test_gc_model_for_reads_of_50_bases_spreads_a_read_over_three_percentages():
+    curve = fastqc_gc_distribution({(50, 10): 1})
+    assert {i: v for i, v in enumerate(curve) if v} == {19: 0.5, 20: 1.0, 21: 0.5}
+
+
+def test_gc_model_weight_of_one_read_of_100_bases():
+    for gc in (1, 37, 50, 99):
+        assert sum(fastqc_gc_distribution({(100, gc): 1})) == pytest.approx(1.0)
+    # the two ends of FastQC's model are different: 0 G/C gets 1.5, 100 G/C gets 0.5
+    assert sum(fastqc_gc_distribution({(100, 0): 1})) == pytest.approx(1.5)
+    assert sum(fastqc_gc_distribution({(100, 100): 1})) == pytest.approx(0.5)
+
+
+def test_gc_model_scales_with_the_number_of_reads():
+    one = fastqc_gc_distribution({(100, 40): 1})
+    many = fastqc_gc_distribution({(100, 40): 7})
+    assert many == pytest.approx([7 * x for x in one])
+
+
+def test_gc_metric_keeps_the_cut_length_and_the_gc_of_the_cut_read():
+    metric = GCContent()
+    metric.update(rec("GC" * 25, "I" * 50))                       # 50 bases, all of them G or C
+    metric.update(rec("A" * 100 + "G" * 50, "I" * 150))           # 150 bases: only the first 100 count for FastQC
+    metric.update(rec("A" * 60, "I" * 60))
+    assert metric.length_gc == {(50, 50): 1, (100, 0): 1, (60, 0): 1}
+    assert metric.hist[100] == 1 and metric.hist[33] == 1 and metric.hist[0] == 1   # the plain GC% uses the whole read
