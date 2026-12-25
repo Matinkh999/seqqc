@@ -8,10 +8,13 @@ are at least i bases long (the "reads" column says how many that are).
 Positions are numbered from 1.
 """
 
+import math
+
 from .base import BaseMetric, register_metric
 
 _ASCII = 128                    # one counter per ASCII code in the quality histogram of a position
 BASES = ("A", "C", "G", "T", "N")
+PERCENTILE_KEYS = ("median", "lower_quartile", "upper_quartile", "p10", "p90")
 
 
 def _base_table():
@@ -90,6 +93,33 @@ class PerPositionQuality(BaseMetric):
     def stats(self, start, end=None):
         """quality_summary of positions start..end (None if no read reaches them)."""
         return quality_summary(self.counts_for(start, end), self.offset)
+
+    def fastqc_stats(self, start, end=None):
+        """The numbers FastQC reports for positions start..end (1-based, both included).
+
+        FastQC does not pool the histograms of a group of positions, it averages per-position values:
+
+        * mean: the average of the means of the positions that have at least one base;
+        * median, quartiles, 10th and 90th percentile: the average of the per-position values over
+          the positions that have MORE THAN 100 bases; NaN when there is no such position.
+
+        For a single position this is the value of that position (NaN for the percentiles if
+        the position has 100 bases or fewer).
+        """
+        end = start if end is None else end
+        means, percentiles = [], {key: [] for key in PERCENTILE_KEYS}
+        for position in range(start, min(end, len(self._hist)) + 1):
+            s = quality_summary(self._hist[position - 1], self.offset)
+            if s is None:
+                continue
+            means.append(s["mean"])
+            if s["reads"] > 100:
+                for key in PERCENTILE_KEYS:
+                    percentiles[key].append(s[key])
+        result = {"mean": sum(means) / len(means) if means else math.nan}
+        for key, values in percentiles.items():
+            result[key] = sum(values) / len(values) if values else math.nan
+        return result
 
     def result(self):
         return {"positions": len(self._hist)}

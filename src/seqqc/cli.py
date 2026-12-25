@@ -1,11 +1,13 @@
-"""The main command line:  seqqc fastq | fasta | compare  (and seqqc --version)."""
+"""The main command line:  seqqc fastq | fasta | compare | benchmark  (and seqqc --version)."""
 
 import argparse
 import csv
 import sys
 
 from . import __version__
-from .compare import FastQCFormatError, compare_fastq_with_fastqc, format_checks, write_checks_csv
+from .benchmark import run_benchmark
+from .compare import (FastQCFormatError, format_checks, run_comparison, write_checks_csv,
+                      write_details_csv, write_report)
 from .fasta_stats import main as fasta_main
 from .fastq_stats import format_summary
 from .io import FormatError
@@ -42,6 +44,16 @@ def build_parser():
     compare.add_argument("--offset", type=int, choices=(33, 64), default=33,
                          help="Phred offset of the quality characters (default: 33)")
     compare.add_argument("--out", metavar="CSV", help="also write the table of checks to this CSV file")
+    compare.add_argument("--details", metavar="CSV", help="write every compared number (FastQC, seqqc, difference) to this CSV file")
+    compare.add_argument("--report", metavar="MD", help="write a full report (Markdown) with the results and the explanation of differences")
+
+    bench = commands.add_parser("benchmark", help="run time and peak memory on files of different sizes")
+    bench.add_argument("files", nargs="*", help="FASTQ files to benchmark (use files of different sizes)")
+    bench.add_argument("--reads", type=int, nargs="+", default=[], metavar="N",
+                       help="also benchmark synthetic files with N reads each")
+    bench.add_argument("--offset", type=int, choices=(33, 64), default=33,
+                       help="Phred offset of the quality characters (default: 33)")
+    bench.add_argument("--out", metavar="FILE", help="write the table to this file")
     return parser
 
 
@@ -89,14 +101,31 @@ def _fastq_command(args):
 
 def _compare_command(args):
     try:
-        checks = compare_fastq_with_fastqc(args.fastq, args.fastqc, args.offset)
+        comparison = run_comparison(args.fastq, args.fastqc, args.offset)
         if args.out:
-            write_checks_csv(checks, args.out)
+            write_checks_csv(comparison.checks, args.out)
+        if args.details:
+            write_details_csv(comparison.details, args.details)
+        if args.report:
+            write_report(comparison, args.report)
     except ERRORS as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    print(format_checks(checks))
-    return 1 if any(check.ok is False for check in checks) else 0
+    print(format_checks(comparison.checks))
+    return 1 if any(check.status == "FAIL" for check in comparison.checks) else 0
+
+
+def _benchmark_command(args):
+    if not args.files and not args.reads:
+        print("error: give at least one FASTQ file or --reads N", file=sys.stderr)
+        return 1
+    try:
+        text, _ = run_benchmark(args.files, args.reads, args.offset, args.out)
+    except (OSError, RuntimeError, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(text)
+    return 0
 
 
 def main(argv=None) -> int:
@@ -108,5 +137,7 @@ def main(argv=None) -> int:
         return fasta_main([args.fasta])
     if args.command == "compare":
         return _compare_command(args)
+    if args.command == "benchmark":
+        return _benchmark_command(args)
     parser.print_help()
     return 0
