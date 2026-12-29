@@ -1,5 +1,7 @@
 """Per-read mean Phred score and the Q20/Q30 percentages of the whole file."""
 
+import math
+
 from ..fastq_stats import QualityAccumulator
 from .base import BaseMetric, register_metric
 
@@ -12,9 +14,17 @@ class ReadQuality(BaseMetric):
         super().__init__(offset)
         self.acc = QualityAccumulator(offset)
         self.last_mean = 0.0  # mean Phred score of the read that was added last
+        self.mean_hist = {}   # whole part of a read's mean Phred score -> number of reads (FastQC's rule)
 
     def update(self, record):
         self.last_mean = self.acc.add(record.qual)
+        if record.qual:
+            score = math.floor(self.last_mean + 1e-9)
+            self.mean_hist[score] = self.mean_hist.get(score, 0) + 1
+
+    def tables(self):
+        rows = [[score, self.mean_hist[score]] for score in sorted(self.mean_hist)]
+        return {"per_read_quality": (["mean_quality", "reads"], rows)}
 
     def result(self):
         a = self.acc

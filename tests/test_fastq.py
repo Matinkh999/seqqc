@@ -127,3 +127,31 @@ def test_quality_range_depends_on_the_offset():
 def test_offset_must_be_33_or_64():
     with pytest.raises(ValueError):
         list(read_fastq(DATA / "tiny.fastq", offset=50))
+
+
+# ---- IUPAC ambiguity codes and wrapped files (the two format decisions) ----------------------
+
+def test_iupac_ambiguity_codes_are_accepted(tmp_path):
+    path = write(tmp_path, "@r1\nACGTNRYSWKMBDHVryswkmbdhv\n+\n" + "I" * 25 + "\n")
+    assert [r.seq for r in read_fastq(path)] == ["ACGTNRYSWKMBDHVryswkmbdhv"]
+
+
+@pytest.mark.parametrize("seq", ["AC-T", "AC.T", "ACUT", "AC T"])
+def test_gaps_dots_u_and_spaces_are_still_rejected(tmp_path, seq):
+    path = write(tmp_path, f"@r1\n{seq}\n+\nIIII\n")
+    with pytest.raises(FormatError, match="characters other than"):
+        list(read_fastq(path))
+
+
+def test_a_wrapped_fastq_file_is_rejected_with_advice(tmp_path):
+    path = write(tmp_path, "@r1\nACGT\nACGT\n+\nIIII\nIIII\n")
+    with pytest.raises(FormatError, match="multi-line.*seqtk seq -l0"):
+        list(read_fastq(path))
+
+
+def test_a_missing_plus_line_without_wrapping_gives_no_wrapping_advice(tmp_path):
+    path = write(tmp_path, "@r1\nACGT\nIIII\n@r2\n")
+    with pytest.raises(FormatError) as error:
+        list(read_fastq(path))
+    assert "multi-line" not in str(error.value)
+

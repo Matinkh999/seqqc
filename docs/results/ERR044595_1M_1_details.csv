@@ -1,6 +1,38 @@
 module,where,statistic,fastqc,seqqc,difference
 Basic Statistics,-,Total Sequences,1000000,1000000,0
 Basic Statistics,-,Sequence length (shortest + longest),150,150,0
+Sequence Length Distribution,length 75,reads,1000000,1000000,0
+Per sequence quality scores,quality 10,reads,1,1,0
+Per sequence quality scores,quality 11,reads,0,0,0
+Per sequence quality scores,quality 12,reads,4,4,0
+Per sequence quality scores,quality 13,reads,33,33,0
+Per sequence quality scores,quality 14,reads,169,169,0
+Per sequence quality scores,quality 15,reads,1046,1046,0
+Per sequence quality scores,quality 16,reads,1454,1454,0
+Per sequence quality scores,quality 17,reads,72,72,0
+Per sequence quality scores,quality 18,reads,137,137,0
+Per sequence quality scores,quality 19,reads,202,202,0
+Per sequence quality scores,quality 20,reads,396,396,0
+Per sequence quality scores,quality 21,reads,593,593,0
+Per sequence quality scores,quality 22,reads,886,886,0
+Per sequence quality scores,quality 23,reads,1254,1254,0
+Per sequence quality scores,quality 24,reads,1647,1647,0
+Per sequence quality scores,quality 25,reads,2268,2268,0
+Per sequence quality scores,quality 26,reads,2965,2965,0
+Per sequence quality scores,quality 27,reads,3751,3751,0
+Per sequence quality scores,quality 28,reads,4844,4844,0
+Per sequence quality scores,quality 29,reads,6082,6082,0
+Per sequence quality scores,quality 30,reads,7754,7754,0
+Per sequence quality scores,quality 31,reads,9559,9559,0
+Per sequence quality scores,quality 32,reads,11974,11974,0
+Per sequence quality scores,quality 33,reads,14952,14952,0
+Per sequence quality scores,quality 34,reads,19931,19931,0
+Per sequence quality scores,quality 35,reads,27001,27001,0
+Per sequence quality scores,quality 36,reads,38846,38846,0
+Per sequence quality scores,quality 37,reads,63832,63832,0
+Per sequence quality scores,quality 38,reads,149603,149603,0
+Per sequence quality scores,quality 39,reads,478284,478284,0
+Per sequence quality scores,quality 40,reads,150460,150460,0
 Basic Statistics,-,%GC,33,33,0
 Per base sequence quality,position 1,mean quality,33.147471,33.147471,7.105e-15
 Per base sequence quality,position 1,median quality,34,34,0

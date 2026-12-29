@@ -13,13 +13,13 @@ import math
 from .base import BaseMetric, register_metric
 
 _ASCII = 128                    # one counter per ASCII code in the quality histogram of a position
-BASES = ("A", "C", "G", "T", "N")
+BASES = ("A", "C", "G", "T", "N", "other")   # other = IUPAC ambiguity codes (R, Y, S, ...)
 PERCENTILE_KEYS = ("median", "lower_quartile", "upper_quartile", "p10", "p90")
 
 
 def _base_table():
-    table = bytearray([4]) * 256          # every other character counts as N
-    for index, letter in enumerate("ACGT"):
+    table = bytearray([5]) * 256          # everything that is not A, C, G, T or N is "other"
+    for index, letter in enumerate("ACGTN"):
         table[ord(letter)] = index
         table[ord(letter.lower())] = index
     return bytes(table)
@@ -140,7 +140,7 @@ class PerPositionBases(BaseMetric):
 
     def __init__(self, offset=33):
         super().__init__(offset)
-        self._counts = []  # _counts[i] = [A, C, G, T, N] at position i+1
+        self._counts = []  # _counts[i] = [A, C, G, T, N, other] at position i+1
 
     def update(self, record):
         counts = self._counts
@@ -156,15 +156,17 @@ class PerPositionBases(BaseMetric):
         return len(self._counts)
 
     def counts_for(self, start, end=None):
-        """[A, C, G, T, N] counts of positions start..end (1-based, both included), added together."""
+        """[A, C, G, T, N, other] counts of positions start..end (1-based, both included), added together."""
         end = start if end is None else end
         columns = self._counts[start - 1:end]
         return [sum(c) for c in zip(*columns)] if columns else [0] * len(BASES)
 
     def result(self):
         n_bases = sum(column[4] for column in self._counts)
+        other = sum(column[5] for column in self._counts)
         all_bases = sum(sum(column) for column in self._counts)
-        return {"n_bases": n_bases, "n_percent": 100 * n_bases / all_bases if all_bases else 0.0}
+        return {"n_bases": n_bases, "n_percent": 100 * n_bases / all_bases if all_bases else 0.0,
+                "ambiguous_bases": other, "ambiguous_percent": 100 * other / all_bases if all_bases else 0.0}
 
     def tables(self):
         header = ["position", "reads"] + list(BASES) + [f"{b}_percent" for b in BASES]

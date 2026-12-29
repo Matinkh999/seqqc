@@ -1,20 +1,21 @@
-"""Run every check the professor asked for and save the evidence in docs/results/.
+"""Run every check and save the evidence in docs/results/.
 
-Basic use (tests, command-line checks on the sample files, benchmark on two synthetic files):
+Tests, command-line checks and a benchmark on two generated files:
 
     python scripts/run_all_checks.py
 
 With real datasets (each FASTQ file with the *_fastqc.zip that FastQC wrote for THAT file):
 
-    python scripts/run_all_checks.py --fastq sub100k.fastq --fastqc sub100k_fastqc.zip --bench-files sub100k.fastq sub1m.fastq
+    python scripts/run_all_checks.py --fastq data/a.fastq.gz --fastqc data/a_fastqc.zip --bench-files data/small.fastq.gz data/big.fastq.gz
 
-Files written to docs/results/ (add them to the repository):
-    pytest_output.txt        the full output of  python -m pytest -v
-    cli_checks.txt           every seqqc command that was tried, with its output and exit code
-    benchmark.md             run time and peak memory for files of different sizes
-    <name>_report.md, <name>_checks.csv, <name>_details.csv   the comparison with FastQC, per dataset
-    <name>.fastq.gz, <name>_fastqc_output.zip   copies of the compared data (too big FASTQ files: SHA-256 only)
-    RESULTS.md               one page that sums everything up
+docs/results/ then holds only the current evidence (add it to the repository):
+    RESULTS.md                  one page that sums everything up
+    pytest_output.txt           the full output of  python -m pytest -v
+    cli_checks.txt              every seqqc command that was tried, with its output and exit code
+    benchmark.md, benchmark_runs.csv      system, summary and every single run
+    <name>_report.md, <name>_checks.csv, <name>_details.csv      the comparison with FastQC, per dataset
+    <name>.fastq.gz, <name>_fastqc_output.zip      copies of the compared data (too big FASTQ: SHA-256 only)
+Temporary output of the commands goes to a temporary folder, not into the repository.
 """
 
 import argparse
@@ -25,6 +26,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -32,11 +34,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from seqqc import __version__  # noqa: E402
+from seqqc.benchmark import system_info  # noqa: E402
 
 RUN_SEQQC = [sys.executable, str(ROOT / "scripts" / "run_seqqc.py")]
-SAMPLE = "tests/data/sample_dna_reads.fastq"
-TINY_FASTQ = "tests/data/tiny.fastq"
-TINY_FASTA = "tests/data/tiny.fasta"
+DATA = "tests/data"
+SAMPLE = f"{DATA}/sample_dna_reads.fastq"
+COMPARISON_FILES = ("*_report.md", "*_checks.csv", "*_details.csv", "*_fastqc_output.*", "*.fastq.gz")
+OLD_LEFTOVERS = ("sample_results", "*_results", "sample_per_read.csv", "benchmark_cli_check.md")
 
 
 def run(command):
@@ -49,6 +53,24 @@ def last_line(text):
     return lines[-1] if lines else ""
 
 
+def dataset_name(path):
+    name = Path(path).name
+    for ending in (".gz", ".fastq", ".fq"):
+        if name.endswith(ending):
+            name = name[: -len(ending)]
+    return name
+
+
+def clean(out_dir, patterns):
+    """Delete results of earlier runs that match the patterns (only inside out_dir)."""
+    for pattern in patterns:
+        for path in out_dir.glob(pattern):
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink()
+
+
 def step_pytest(out_dir):
     done = run([sys.executable, "-m", "pytest", "-v"])
     text = done.stdout + done.stderr
@@ -59,65 +81,65 @@ def step_pytest(out_dir):
     return {"step": "pytest (all unit tests)", "ok": done.returncode == 0, "detail": detail, "file": "pytest_output.txt"}
 
 
-def dataset_name(path):
-    name = Path(path).name
-    for ending in (".gz", ".fastq", ".fq"):
-        if name.endswith(ending):
-            name = name[: -len(ending)]
-    return name
-
-
-def cli_cases(out_dir, fastq, fasta, fastqc):
+def cli_cases(out_dir, temp, fastq, fasta, fastqc):
+    """(arguments, expected exit code). Exit codes of compare: 0 PASSED, 1 FAILED, 3 INCOMPLETE."""
+    wrapped = temp / "wrapped.fastq"
+    wrapped.write_text("@r1\nACGT\nACGT\n+\nIIII\nIIII\n", newline="\n")
     cases = [
         (["--version"], 0), (["-h"], 0), (["fastq", "-h"], 0), (["fasta", "-h"], 0), (["compare", "-h"], 0), (["benchmark", "-h"], 0),
         (["fastq", SAMPLE], 0),
-        (["fastq", SAMPLE, "--out-dir", str(out_dir / "sample_results")], 0),
-        (["fastq", SAMPLE, "--per-read", str(out_dir / "sample_per_read.csv"), "--show", "3"], 0),
-        (["fastq", TINY_FASTQ], 0),
-        (["fasta", TINY_FASTA], 0),
+        (["fastq", SAMPLE, "--out-dir", str(temp / "sample_results")], 0),
+        (["fastq", SAMPLE, "--per-read", str(temp / "per_read.csv"), "--show", "3"], 0),
+        (["fastq", f"{DATA}/tiny.fastq"], 0),
+        (["fasta", f"{DATA}/tiny.fasta"], 0),
         (["fastq", "no_such_file.fastq"], 1),             # error handling: a missing file
         (["fastq", SAMPLE, "--offset", "64"], 1),          # error handling: wrong Phred offset
+        (["fastq", str(wrapped)], 1),                      # error handling: wrapped (multi-line) FASTQ
+        # compare against real FastQC 0.12.1 output kept in tests/data: all three verdicts
+        (["compare", f"{DATA}/real_SRR6357070_2000.fastq.gz", f"{DATA}/real_SRR6357070_2000_fastqc_data.txt"], 0),
+        (["compare", f"{DATA}/real_varlen_400.fastq.gz", f"{DATA}/real_SRR6357070_2000_fastqc_data.txt"], 1),
+        (["compare", SAMPLE, f"{DATA}/sample_dna_reads_fastqc_data.txt"], 3),   # 10 reads: FastQC gives no quartiles
     ]
     for path, zip_file in zip(fastq, fastqc):
         name = dataset_name(path)
-        cases.append((["fastq", path, "--out-dir", str(out_dir / f"{name}_results"), "--show", "3"], 0))
+        cases.append((["fastq", path, "--out-dir", str(temp / f"{name}_results"), "--show", "3"], 0))
         cases.append((["compare", path, zip_file, "--out", str(out_dir / f"{name}_checks.csv"),
                        "--details", str(out_dir / f"{name}_details.csv"),
-                       "--report", str(out_dir / f"{name}_report.md")], None))   # 0 or 1 are both fine
-    if len(fastq) > 1:                      # sanity check: the FastQC output of ANOTHER file must be rejected
-        cases.append((["compare", fastq[0], fastqc[1]], 1))
+                       "--report", str(out_dir / f"{name}_report.md")], 0))
     if fasta:
         cases.append((["fasta", fasta], 0))
     return cases
 
 
-def step_cli(out_dir, fastq, fasta, fastqc):
-    rows, transcript, all_ok = [], [], True
-    for arguments, expected in cli_cases(out_dir, fastq, fasta, fastqc):
+def step_cli(out_dir, temp, fastq, fasta, fastqc):
+    rows, transcript = [], []
+    for arguments, expected in cli_cases(out_dir, temp, fastq, fasta, fastqc):
         done = run(RUN_SEQQC + arguments)
-        ok = done.returncode == expected if expected is not None else done.returncode in (0, 1)
-        all_ok = all_ok and ok
-        shown = "seqqc " + " ".join(os.path.relpath(a, ROOT) if os.path.isabs(a) and a.startswith(str(ROOT)) else a for a in arguments)
-        wanted = "0 or 1" if expected is None else str(expected)
-        rows.append((shown, done.returncode, wanted, ok))
-        output = (done.stdout + done.stderr).rstrip().splitlines()
-        transcript += [f"$ {shown}", f"exit code {done.returncode} (expected {wanted}): {'OK' if ok else 'NOT OK'}", ""]
-        transcript += output[:120] + (["... (output cut)"] if len(output) > 120 else []) + ["", "-" * 70, ""]
+        ok = done.returncode == expected
+        shown = "seqqc " + " ".join(arguments)
+        output = (done.stdout + done.stderr).rstrip()
+        for folder, label in ((str(temp), "<temp>"), (str(ROOT) + os.sep, "")):
+            shown, output = shown.replace(folder, label), output.replace(folder, label)
+        rows.append((shown, done.returncode, expected, ok))
+        lines = output.splitlines()
+        transcript += [f"$ {shown}", f"exit code {done.returncode} (expected {expected}): {'OK' if ok else 'NOT OK'}", ""]
+        transcript += lines[:120] + (["... (output cut)"] if len(lines) > 120 else []) + ["", "-" * 70, ""]
     (out_dir / "cli_checks.txt").write_text("\n".join(transcript), encoding="utf-8")
     good = sum(1 for r in rows if r[3])
-    return {"step": "command-line checks", "ok": all_ok, "detail": f"{good} of {len(rows)} commands behaved as expected", "file": "cli_checks.txt", "rows": rows}
+    return {"step": "command-line checks", "ok": good == len(rows), "detail": f"{good} of {len(rows)} commands behaved as expected",
+            "file": "cli_checks.txt", "rows": rows}
 
 
-def step_benchmark(out_dir, files, reads, quick):
-    command = RUN_SEQQC + ["benchmark", "--out", str(out_dir / "benchmark.md")]
-    if files:
-        command += list(files)
-    else:
-        command += ["--reads"] + [str(n) for n in (reads or ([20000, 200000] if quick else [100000, 1000000]))]
+def step_benchmark(out_dir, files, reads, repeat):
+    command = RUN_SEQQC + ["benchmark", "--repeat", str(repeat), "--out", str(out_dir / "benchmark.md"),
+                           "--csv", str(out_dir / "benchmark_runs.csv")]
+    command += list(files) if files else ["--reads"] + [str(n) for n in reads]
     done = run(command)
-    text = done.stdout
+    report = done.stdout
+    summary = report[report.find("## Summary"): report.find("## Every run")].strip() if done.returncode == 0 else ""
     return {"step": "streaming benchmark (time and peak memory)", "ok": done.returncode == 0,
-            "detail": "two files of different sizes" if done.returncode == 0 else last_line(done.stderr), "file": "benchmark.md", "table": text}
+            "detail": f"{repeat} runs of each file" if done.returncode == 0 else last_line(done.stderr),
+            "file": "benchmark.md", "table": summary}
 
 
 def step_compare(out_dir, fastq, fastqc):
@@ -165,21 +187,26 @@ def save_inputs(out_dir, fastq, fastqc, limit=20_000_000):
 
 
 def write_results(out_dir, steps, args):
-    lines = ["# Results of the final checks", "",
-             f"Made by `scripts/run_all_checks.py` on {datetime.now():%Y-%m-%d %H:%M}.",
-             f"System: {platform.system()} {platform.release()}, Python {platform.python_version()}, seqqc {__version__}.", ""]
+    lines = ["# Results of the checks", "",
+             f"Made by `scripts/run_all_checks.py` on {datetime.now():%Y-%m-%d %H:%M}, seqqc {__version__}.", ""]
     lines += ["| step | result | detail | file |", "| --- | --- | --- | --- |"]
     for s in steps:
         lines.append(f"| {s['step']} | {'OK' if s['ok'] else 'PROBLEM'} | {s['detail']} | [{s['file']}]({s['file']}) |")
+    lines += ["", "## System", "", "| item | value |", "| --- | --- |"]
+    lines += [f"| {item} | {value} |" for item, value in system_info().items()]
     for s in steps:
         if "rows" in s:
-            lines += ["", "## Command-line checks", "", "| command | exit code | expected | result |", "| --- | --- | --- | --- |"]
+            lines += ["", "## Command-line checks", "", "Exit codes of `compare`: 0 PASSED, 1 FAILED, 3 INCOMPLETE.", "",
+                      "| command | exit code | expected | result |", "| --- | --- | --- | --- |"]
             lines += [f"| `{c}` | {code} | {w} | {'OK' if ok else 'NOT OK'} |" for c, code, w, ok in s["rows"]]
-        if "table" in s:
-            lines += ["", "## Streaming benchmark", "", s["table"]]
+        if s.get("table"):
+            lines += ["", "## Streaming benchmark", "", s["table"].replace("## Summary", "Summary"), "",
+                      "Every run and the system: [benchmark.md](benchmark.md), [benchmark_runs.csv](benchmark_runs.csv)."]
     lines += ["", "## Comparison with FastQC", ""]
     if not args.fastq:
-        lines += ["Not run: give `--fastq` (the real FASTQ file) and `--fastqc` (the FastQC zip of that file)."]
+        earlier = sorted(out_dir.glob("*_report.md"))
+        lines += ["Not run this time (give `--fastq` and `--fastqc`)."]
+        lines += [f"- report of an earlier run: [{p.name}]({p.name})" for p in earlier]
     for path, zip_file in zip(args.fastq, args.fastqc):
         name = dataset_name(path)
         lines += [f"### {name}", ""] + save_inputs(out_dir, path, zip_file)
@@ -198,8 +225,9 @@ def main(argv=None):
                         help="the *_fastqc.zip (or fastqc_data.txt) that FastQC wrote for each FASTQ file, in the same order")
     parser.add_argument("--fasta", help="a real FASTA file to try the fasta command on")
     parser.add_argument("--bench-files", nargs="+", help="FASTQ files of different sizes for the benchmark")
-    parser.add_argument("--bench-reads", type=int, nargs="+", help="synthetic benchmark files with these read counts")
-    parser.add_argument("--quick", action="store_true", help="smaller synthetic benchmark files (20,000 and 200,000 reads)")
+    parser.add_argument("--bench-reads", type=int, nargs="+", default=[100_000, 1_000_000],
+                        help="without --bench-files: generated files with these read counts")
+    parser.add_argument("--repeat", type=int, default=5, help="benchmark runs of every file (default: 5)")
     parser.add_argument("--skip-pytest", action="store_true")
     parser.add_argument("--out-dir", default=str(ROOT / "docs" / "results"))
     args = parser.parse_args(argv)
@@ -208,17 +236,21 @@ def main(argv=None):
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    clean(out_dir, OLD_LEFTOVERS)
+    if args.fastq:                      # new comparisons replace the old ones
+        clean(out_dir, COMPARISON_FILES)
     steps = []
-    if not args.skip_pytest:
-        print("running the tests ...")
-        steps.append(step_pytest(out_dir))
-    print("trying the command-line commands ...")
-    steps.append(step_cli(out_dir, args.fastq, args.fasta, args.fastqc))
-    print("running the benchmark (this can take a minute) ...")
-    steps.append(step_benchmark(out_dir, args.bench_files, args.bench_reads, args.quick))
-    for path, zip_file in zip(args.fastq, args.fastqc):
-        steps.append(step_compare(out_dir, path, zip_file))
-    write_results(out_dir, steps, args)
+    with tempfile.TemporaryDirectory() as folder:
+        if not args.skip_pytest:
+            print("running the tests ...")
+            steps.append(step_pytest(out_dir))
+        print("trying the command-line commands ...")
+        steps.append(step_cli(out_dir, Path(folder), args.fastq, args.fasta, args.fastqc))
+        print(f"running the benchmark, {args.repeat} runs of each file (this can take a few minutes) ...")
+        steps.append(step_benchmark(out_dir, args.bench_files, args.bench_reads, args.repeat))
+        for path, zip_file in zip(args.fastq, args.fastqc):
+            steps.append(step_compare(out_dir, path, zip_file))
+        write_results(out_dir, steps, args)
     for s in steps:
         print(f"{'OK     ' if s['ok'] else 'PROBLEM'}  {s['step']}: {s['detail']}")
     print(f"\nthe evidence is in {out_dir}  (start with RESULTS.md)")

@@ -15,6 +15,11 @@ class ReadLengths(BaseMetric):
         n = len(record.seq)
         self._counts[n] = self._counts.get(n, 0) + 1
 
+    @property
+    def counts(self):
+        """{read length: number of reads}."""
+        return self._counts
+
     def result(self):
         return {"distinct_lengths": len(self._counts)}
 

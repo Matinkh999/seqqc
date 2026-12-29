@@ -94,6 +94,8 @@ def extra_summary_lines(metrics):
     if "per_position_bases" in by_name:
         r = by_name["per_position_bases"].result()
         lines.append(f"N bases             : {r['n_bases']:,} ({r['n_percent']:.2f} %)")
+        if r["ambiguous_bases"]:
+            lines.append(f"other IUPAC codes   : {r['ambiguous_bases']:,} ({r['ambiguous_percent']:.2f} %)")
     if "per_position_quality" in by_name:
         lines.append(f"read positions      : {by_name['per_position_quality'].positions}")
     return lines

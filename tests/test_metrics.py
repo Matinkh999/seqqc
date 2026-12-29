@@ -150,20 +150,41 @@ def test_nucleotide_counts_of_the_small_sample_match_a_plain_count():
     assert metric.positions == 12
     for i, column in enumerate(zip(*seqs), start=1):
         counts = Counter(column)
-        assert metric.counts_for(i) == [counts["A"], counts["C"], counts["G"], counts["T"], counts["N"]]
+        assert metric.counts_for(i) == [counts["A"], counts["C"], counts["G"], counts["T"], counts["N"], 0]
 
 
 def test_nucleotide_counts_by_hand():
     metric = feed(PerPositionBases(), TINY)
-    assert metric.counts_for(1) == [2, 0, 2, 1, 0]     # G, G, A, T, A
-    assert metric.counts_for(5) == [2, 1, 1, 0, 1]     # A, G, N, C, A
+    assert metric.counts_for(1) == [2, 0, 2, 1, 0, 0]     # G, G, A, T, A
+    assert metric.counts_for(5) == [2, 1, 1, 0, 1, 0]     # A, G, N, C, A
 
 
-def test_lower_case_and_unknown_characters():
+def test_lower_case_n_and_iupac_codes():
     metric = PerPositionBases()
-    metric.update(rec("acgtX", "IIIII"))               # X is not a base: it is counted as N
-    columns = [metric.counts_for(i) for i in range(1, 6)]
-    assert columns == [[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]
+    metric.update(rec("acgtnR", "IIIIII"))             # R is an IUPAC code: "other", not N
+    columns = [metric.counts_for(i) for i in range(1, 7)]
+    assert columns == [[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0],
+                       [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]
+
+
+def test_iupac_codes_are_counted_apart_from_n():
+    metric = PerPositionBases()
+    metric.update(rec("RYSWKMBDHVN", "I" * 11))
+    result = metric.result()
+    assert (result["n_bases"], result["ambiguous_bases"]) == (1, 10)
+    gc = GCContent()
+    gc.update(rec("GCRYSWKMBDHVN", "I" * 13))          # S (= G or C) is not counted as G or C, as in FastQC
+    assert gc.result()["gc_percent"] == pytest.approx(100.0)   # only G and C are unambiguous here
+    assert gc.hist[15] == 1                            # 2 of 13 bases
+
+
+def test_per_read_quality_uses_the_whole_part_of_the_mean_as_fastqc_does():
+    metric = ReadQuality()
+    metric.update(rec("AAAA", "IIIH"))                 # mean 39.75 -> 39
+    metric.update(rec("AA", "II"))                     # mean 40.00 -> 40
+    metric.update(rec("", ""))                         # no quality, not counted
+    assert metric.mean_hist == {39: 1, 40: 1}
+    assert metric.tables()["per_read_quality"] == (["mean_quality", "reads"], [[39, 1], [40, 1]])
 
 
 def test_nucleotide_reads_of_different_lengths():
@@ -175,10 +196,10 @@ def test_nucleotide_reads_of_different_lengths():
 
 def test_nucleotide_table_percentages_add_up_to_100():
     header, rows = feed(PerPositionBases(), TINY).tables()["per_position_bases"]
-    assert header[:7] == ["position", "reads", "A", "C", "G", "T", "N"]
-    assert header[7:] == ["A_percent", "C_percent", "G_percent", "T_percent", "N_percent"]
+    assert header[:8] == ["position", "reads", "A", "C", "G", "T", "N", "other"]
+    assert header[8:] == ["A_percent", "C_percent", "G_percent", "T_percent", "N_percent", "other_percent"]
     for row in rows:
-        assert sum(float(x) for x in row[7:12]) == pytest.approx(100.0, abs=1e-3)
+        assert sum(float(x) for x in row[8:14]) == pytest.approx(100.0, abs=1e-3)
 
 
 def test_nucleotide_summary_counts_n_bases():

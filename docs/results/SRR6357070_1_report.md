@@ -1,22 +1,37 @@
 # گزارش مقایسه‌ی seqqc با FastQC
 
+## نتیجه‌ی نهایی
+
+**موفق (PASSED):** همه‌ی بررسی‌های ضروری انجام شد و قبول بود.
+
+از 17 بررسی: EXACT = 17، PASS = 0، FAIL = 0، SKIPPED = 0.
+
 ## داده
 
 - فایل FASTQ: `SRR6357070_1.fastq.gz` (2.2 مگابایت، 50,000 خوانش، 5,050,000 باز، طول خوانش: 101)
-- خروجی اصلی FastQC: `SRR6357070_1_fastqc.zip` (نسخه‌ی FastQC: 0.12.1؛ نام فایل داخل گزارش FastQC: `SRR6357070_1.fastq.gz`؛ Encoding: Sanger / Illumina 1.9)
+  - SHA-256: `3f50541fa9cf2bedc87e7b682ada0fccfdfcd6d27b9bb81f17be230ff140ebe7`
+- خروجی اصلی FastQC: `SRR6357070_1_fastqc.zip` (نسخه‌ی FastQC: 0.12.1؛ نام فایل داخل آن: `SRR6357070_1.fastq.gz`؛ Encoding: Sanger / Illumina 1.9)
+  - SHA-256: `91e68feb2448338f2f4f1783afccec92679f8999ee54da016e56aa09f71bae35`
 - seqqc نسخه‌ی 0.1.0، offset برابر 33
-- هر دو مربوط به یک دیتاست‌اند: بله (تعداد خوانش‌ها یکی است: بله؛ نام فایل در گزارش FastQC با نام فایل FASTQ یکی است)
 
-## خلاصه‌ی نتیجه
+EXACT یعنی اختلاف کمتر از 1e-6؛ PASS یعنی اختلاف در حد مجاز؛ SKIPPED یعنی بررسی انجام نشد.
 
-از 12 بررسی: EXACT = 12، PASS = 0، FAIL = 0، SKIPPED = 0.
+## بررسی ورودی‌ها (آیا هر دو ابزار یک داده را خوانده‌اند؟)
 
-EXACT یعنی اختلاف کمتر از 1e-6 است (فقط گرد کردن رقم‌های آخر)؛ PASS یعنی اختلاف از صفر بیشتر ولی در حد مجاز است.
-
-| بررسی | نتیجه | بیشترین اختلاف | حد مجاز | جای بیشترین اختلاف |
+| بررسی | نتیجه | بیشترین اختلاف | حد مجاز | جا یا دلیل |
 | --- | --- | --- | --- | --- |
+| input: file name | EXACT | 0 | same | SRR6357070_1.fastq.gz |
+| input: encoding | EXACT | 0 | same | FastQC 'Sanger / Illumina 1.9', seqqc offset 33 |
 | total sequences | EXACT | 0 | 0 | FastQC 50000, seqqc 50000 |
 | sequence length | EXACT | 0 | 0 | FastQC 101, seqqc 101-101 |
+| input: length distribution | EXACT | 0 | 0 | no difference |
+| input: per-read quality distribution | EXACT | 0 | 0 | no difference |
+| input: exact content per position | EXACT | 7.105e-15 | 0 | no difference |
+
+## مقایسه‌ی شاخص‌ها
+
+| بررسی | نتیجه | بیشترین اختلاف | حد مجاز | جا یا دلیل |
+| --- | --- | --- | --- | --- |
 | overall GC% | EXACT | 0 | 1 | FastQC 40, seqqc 40.25 |
 | mean quality | EXACT | 7.105e-15 | 0.1 | no difference |
 | median quality | EXACT | 0 | 1 | no difference |
@@ -28,30 +43,22 @@ EXACT یعنی اختلاف کمتر از 1e-6 است (فقط گرد کردن ر
 | N content (%) | EXACT | 6.939e-18 | 0.5 | no difference |
 | GC distribution (FastQC model) | EXACT | 0 | 0.01 | no difference |
 
+اثرانگشت داده از خود خروجی FastQC ساخته می‌شود (FastQC هش فایل را ذخیره نمی‌کند)؛ پس مثلاً جابه‌جا شدن ترتیب خوانش‌ها قابل تشخیص نیست، ولی روی هیچ شاخصی هم اثر ندارد.
+
 ## اختلاف عددی هر شاخص
 
-در مجموع 673 عدد با FastQC مقایسه شد (همه‌ی آن‌ها در فایل CSV جزئیات هستند).
-هیچ اختلافی بزرگ‌تر از 1e-6 دیده نشد. بزرگ‌ترین مقدار 7.1e-15 است که فقط خطای گرد کردن عدد اعشاری در کامپیوتر است.
+در مجموع 696 عدد مقایسه شد (همه در فایل CSV جزئیات).
+هیچ اختلافی بزرگ‌تر از 1e-6 دیده نشد (بزرگ‌ترین مقدار 7.1e-15: فقط گرد کردن عدد اعشاری).
 
-## توضیح اختلاف‌ها
+## توضیح اختلاف‌ها و موارد انجام‌نشده
 
-- همه‌ی بررسی‌ها در حد مجاز بود.
+- اختلاف یا مورد انجام‌نشده‌ای نبود.
 
-## تفاوت‌های تعریفی (بین خروجی معمولی seqqc و FastQC)
+## تفاوت‌های تعریفی (خروجی CSV خود seqqc و FastQC)
 
-مقایسه‌ی بالا با قاعده‌های FastQC انجام شده است. فایل‌های CSV خود seqqc در چند جا عمداً تعریف دیگری دارند:
+- `per_position_quality.csv` هر موقعیت را جدا می‌دهد و برای موقعیت‌های ۱۰۰ باز یا کمتر هم میانه و چارک دارد (FastQC آنجا NaN می‌دهد).
+- `per_position_bases.csv` درصدها را از همه‌ی بازها (با N و کدهای IUPAC) حساب می‌کند؛ FastQC درصد A/C/G/T را فقط از A+C+G+T.
+- GC کل: seqqc عدد اعشاری می‌دهد، FastQC فقط بخش صحیح.
+- `gc_distribution.csv` هیستوگرام ساده‌ی GC% خوانش‌هاست؛ منحنی FastQC مدل‌شده و روی طول کوتاه‌شده است.
 
-- `per_position_quality.csv` هر موقعیت را جدا می‌دهد (FastQC موقعیت‌ها را در خوانش‌های بلند گروه می‌کند) و برای موقعیت‌های دارای ۱۰۰ باز یا کمتر هم میانه و چارک دارد (FastQC آنجا NaN می‌دهد).
-- `per_position_bases.csv` درصدها را با N حساب می‌کند (جمع A+C+G+T+N = 100)؛ FastQC درصد A/C/G/T را بدون N می‌دهد.
-- GC کل: seqqc عدد اعشاری می‌دهد، FastQC فقط بخش صحیح آن را.
-- `gc_distribution.csv` هیستوگرام ساده‌ی GC% هر خوانش (روی کل طول خوانش) است؛ منحنی FastQC مدل‌سازی‌شده و روی طول کوتاه‌شده است.
-
-ماژول‌هایی از FastQC که seqqc ندارد و مقایسه نشده‌اند: Per tile sequence quality، Per sequence quality scores، Sequence Length Distribution، Sequence Duplication Levels، Overrepresented sequences و Adapter Content.
-
-## قاعده‌های FastQC که seqqc هم دنبال می‌کند
-
-- **بازه‌ی موقعیت‌ها** (مثلاً `10-14`): میانگین کیفیت = میانگین ساده‌ی میانگین‌های هر موقعیت (نه میانگین وزنی).
-- **میانه، چارک‌ها، صدک ۱۰ و ۹۰:** برای هر موقعیت، کوچک‌ترین کیفیتی که شمارش تجمعی‌اش به `floor(n × p / 100)` برسد؛ برای بازه، میانگین این مقدارها روی موقعیت‌هایی که بیش از ۱۰۰ باز دارند؛ اگر هیچ موقعیتی نداشته باشد NaN.
-- **درصد A/C/G/T:** شمارنده‌های بازه جمع می‌شوند و بر A+C+G+T (بدون N) تقسیم می‌شوند؛ **درصد N** = N تقسیم بر همه‌ی بازها.
-- **%GC در Basic Statistics:** بخش صحیح (floor) از 100·(G+C)/(A+C+G+T).
-- **منحنی GC خوانش‌ها:** FastQC G و C را روی طول کوتاه‌شده‌ی خوانش (بیش از ۱۰۰ ← مضرب ۱۰۰؛ بیش از ۱۰۰۰ ← مضرب ۱۰۰۰) می‌شمارد و شمارش هر خوانش را با یک مدل بین چند درصد مجاور پخش می‌کند (پس عددها اعشاری‌اند و جمعشان با تعداد خوانش‌ها برابر نیست). seqqc همان مدل را روی جدول (طول کوتاه‌شده، تعداد GC) خودش اعمال می‌کند.
+ماژول‌هایی از FastQC که seqqc ندارد: Per tile sequence quality، Sequence Duplication Levels، Overrepresented sequences و Adapter Content. قاعده‌های محاسبه در `docs/compare_with_fastqc.md` است.

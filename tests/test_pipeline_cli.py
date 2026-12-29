@@ -57,7 +57,7 @@ def test_write_tables_creates_the_csv_files(tmp_path):
     run_fastq(TINY, metrics)
     out_dir = tmp_path / "results"
     written = write_tables(metrics, out_dir)
-    assert set(written) == {"summary.csv", "read_lengths.csv", "gc_distribution.csv",
+    assert set(written) == {"summary.csv", "read_lengths.csv", "gc_distribution.csv", "per_read_quality.csv",
                             "per_position_quality.csv", "per_position_bases.csv"}
     assert all((out_dir / name).exists() for name in written)
 
@@ -67,7 +67,7 @@ def test_write_tables_creates_the_csv_files(tmp_path):
     assert len(quality) == 13                      # header + 12 positions
 
     bases = read_csv(out_dir / "per_position_bases.csv")
-    assert bases[1] == ["1", "5", "2", "0", "2", "1", "0", "40.0000", "0.0000", "40.0000", "20.0000", "0.0000"]
+    assert bases[1] == ["1", "5", "2", "0", "2", "1", "0", "0", "40.0000", "0.0000", "40.0000", "20.0000", "0.0000", "0.0000"]
 
     gc = read_csv(out_dir / "gc_distribution.csv")
     assert len(gc) == 102

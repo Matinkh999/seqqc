@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Big files: downloaded datasets and results (do not commit them)
+/data/
+/results/
+/results_*/
+/*.fastq
+*.fastq.gz
+*_fastqc.zip
+*_fastqc.html
+
+# ... but keep the evidence of the final checks (it is small and must be in the repository)
+!docs/results/*
+!tests/data/*.fastq.gz

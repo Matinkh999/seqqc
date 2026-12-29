@@ -63,9 +63,12 @@ options:
 $ seqqc compare -h
 exit code 0 (expected 0): OK
 
-usage: seqqc compare [-h] [--offset {33,64}] [--out CSV] [--details CSV]
-                     [--report MD]
+usage: seqqc compare [-h] [--offset {33,64}] [--allow-renamed] [--out CSV]
+                     [--details CSV] [--report MD]
                      fastq fastqc
+
+Exit code 0: PASSED (every required check made and passed). 1: FAILED or an
+input error. 3: INCOMPLETE (a required check could not be made).
 
 positional arguments:
   fastq             the FASTQ file that FastQC analysed
@@ -74,6 +77,8 @@ positional arguments:
 options:
   -h, --help        show this help message and exit
   --offset {33,64}  Phred offset of the quality characters (default: 33)
+  --allow-renamed   the FASTQ file was renamed after FastQC read it: do not
+                    compare the file names
   --out CSV         also write the table of checks to this CSV file
   --details CSV     write every compared number (FastQC, seqqc, difference) to
                     this CSV file
@@ -86,7 +91,7 @@ $ seqqc benchmark -h
 exit code 0 (expected 0): OK
 
 usage: seqqc benchmark [-h] [--reads N [N ...]] [--offset {33,64}]
-                       [--out FILE]
+                       [--repeat N] [--out FILE] [--csv FILE]
                        [files ...]
 
 positional arguments:
@@ -96,7 +101,9 @@ options:
   -h, --help         show this help message and exit
   --reads N [N ...]  also benchmark synthetic files with N reads each
   --offset {33,64}   Phred offset of the quality characters (default: 33)
-  --out FILE         write the table to this file
+  --repeat N         runs of every file (default: 3)
+  --out FILE         write the report (Markdown) to this file
+  --csv FILE         write every run to this CSV file
 
 ----------------------------------------------------------------------
 
@@ -126,7 +133,7 @@ READ_005              50       40.00
 
 ----------------------------------------------------------------------
 
-$ seqqc fastq tests/data/sample_dna_reads.fastq --out-dir docs/results/sample_results
+$ seqqc fastq tests/data/sample_dna_reads.fastq --out-dir <temp>/sample_results
 exit code 0 (expected 0): OK
 
 file                : sample_dna_reads.fastq
@@ -150,8 +157,9 @@ READ_003              50       20.00
 READ_004              50       40.00
 READ_005              50       40.00
 
-CSV files in /home/claude/work/seqqc/docs/results/sample_results:
+CSV files in <temp>/sample_results:
   summary.csv
+  per_read_quality.csv
   read_lengths.csv
   gc_distribution.csv
   per_position_quality.csv
@@ -159,7 +167,7 @@ CSV files in /home/claude/work/seqqc/docs/results/sample_results:
 
 ----------------------------------------------------------------------
 
-$ seqqc fastq tests/data/sample_dna_reads.fastq --per-read docs/results/sample_per_read.csv --show 3
+$ seqqc fastq tests/data/sample_dna_reads.fastq --per-read <temp>/per_read.csv --show 3
 exit code 0 (expected 0): OK
 
 file                : sample_dna_reads.fastq
@@ -233,7 +241,92 @@ error: record 3 (line 9): the quality string contains a character outside the va
 
 ----------------------------------------------------------------------
 
-$ seqqc fastq data/SRR6357070_1.fastq.gz --out-dir docs/results/SRR6357070_1_results --show 3
+$ seqqc fastq <temp>/wrapped.fastq
+exit code 1 (expected 1): OK
+
+error: record 1 (line 1): the third line must start with '+'; it looks like a wrapped (multi-line) FASTQ file, which is not supported (FastQC cannot read it either): make it 4 lines per read first, for example with  seqtk seq -l0 in.fastq > out.fastq
+
+----------------------------------------------------------------------
+
+$ seqqc compare tests/data/real_SRR6357070_2000.fastq.gz tests/data/real_SRR6357070_2000_fastqc_data.txt
+exit code 0 (expected 0): OK
+
+check                                 result     difference  allowed   where / why
+input: file name                      EXACT               0     same   real_SRR6357070_2000.fastq.gz
+input: encoding                       EXACT               0     same   FastQC 'Sanger / Illumina 1.9', seqqc offset 33
+total sequences                       EXACT               0        0   FastQC 2000, seqqc 2000
+sequence length                       EXACT               0        0   FastQC 101, seqqc 101-101
+input: length distribution            EXACT               0        0   no difference
+input: per-read quality distribution  EXACT               0        0   no difference
+input: exact content per position     EXACT       7.105e-15        0   no difference
+overall GC%                           EXACT               0        1   FastQC 40, seqqc 40.42
+mean quality                          EXACT       7.105e-15      0.1   no difference
+median quality                        EXACT               0        1   no difference
+lower quartile                        EXACT               0        1   no difference
+upper quartile                        EXACT               0        1   no difference
+10th percentile                       EXACT               0        1   no difference
+90th percentile                       EXACT               0        1   no difference
+base content (%)                      EXACT       7.105e-15      0.5   no difference
+N content (%)                         EXACT               0      0.5   no difference
+GC distribution (FastQC model)        EXACT               0     0.01   no difference
+
+RESULT: PASSED (17 of 17 checks exactly equal)
+
+----------------------------------------------------------------------
+
+$ seqqc compare tests/data/real_varlen_400.fastq.gz tests/data/real_SRR6357070_2000_fastqc_data.txt
+exit code 1 (expected 1): OK
+
+check                                 result     difference  allowed   where / why
+input: file name                      FAIL                1     same   FastQC read 'real_SRR6357070_2000.fastq.gz', seqqc read 'real_varlen_400.fastq.gz' (use --allow-renamed if it is the same file)
+input: encoding                       EXACT               0     same   FastQC 'Sanger / Illumina 1.9', seqqc offset 33
+total sequences                       FAIL             1600        0   FastQC 2000, seqqc 400
+sequence length                       FAIL               81        0   FastQC 101, seqqc 20-101
+input: length distribution            FAIL             1910        0   length 101
+input: per-read quality distribution  FAIL             1104        0   quality 36
+input: exact content per position     FAIL            12.64        0   base T, position 100-101
+overall GC%                           EXACT               0        1   FastQC 40, seqqc 40.24
+mean quality                          FAIL            1.352      0.1   position 90-91
+median quality                        FAIL              inf        1   position 60-61
+lower quartile                        FAIL              inf        1   position 60-61
+upper quartile                        FAIL              inf        1   position 60-61
+10th percentile                       FAIL              inf        1   position 60-61
+90th percentile                       FAIL              inf        1   position 60-61
+base content (%)                      FAIL            12.64      0.5   base T, position 100-101
+N content (%)                         PASS             0.15      0.5   position 6
+GC distribution (FastQC model)        FAIL             95.5     0.01   GC 42%
+
+RESULT: FAILED: input: file name, total sequences, sequence length, input: length distribution, input: per-read quality distribution, input: exact content per position, mean quality, median quality, lower quartile, upper quartile, 10th percentile, 90th percentile, base content (%), GC distribution (FastQC model)
+
+----------------------------------------------------------------------
+
+$ seqqc compare tests/data/sample_dna_reads.fastq tests/data/sample_dna_reads_fastqc_data.txt
+exit code 3 (expected 3): OK
+
+check                                 result     difference  allowed   where / why
+input: file name                      EXACT               0     same   sample_dna_reads.fastq
+input: encoding                       EXACT               0     same   FastQC 'Sanger / Illumina 1.9', seqqc offset 33
+total sequences                       EXACT               0        0   FastQC 10, seqqc 10
+sequence length                       EXACT               0        0   FastQC 50, seqqc 50-50
+input: length distribution            EXACT               0        0   no difference
+input: per-read quality distribution  EXACT               0        0   no difference
+input: exact content per position     EXACT       1.421e-14        0   no difference
+overall GC%                           EXACT               0        1   FastQC 45, seqqc 45.64
+mean quality                          EXACT               0      0.1   no difference
+median quality                        SKIPPED             -        1   FastQC gives no value: no position has more than 100 bases
+lower quartile                        SKIPPED             -        1   FastQC gives no value: no position has more than 100 bases
+upper quartile                        SKIPPED             -        1   FastQC gives no value: no position has more than 100 bases
+10th percentile                       SKIPPED             -        1   FastQC gives no value: no position has more than 100 bases
+90th percentile                       SKIPPED             -        1   FastQC gives no value: no position has more than 100 bases
+base content (%)                      EXACT       1.421e-14      0.5   no difference
+N content (%)                         EXACT               0      0.5   no difference
+GC distribution (FastQC model)        EXACT               0     0.01   no difference
+
+RESULT: INCOMPLETE - not verified, these required checks could not be made: median quality, lower quartile, upper quartile, 10th percentile, 90th percentile
+
+----------------------------------------------------------------------
+
+$ seqqc fastq data/SRR6357070_1.fastq.gz --out-dir <temp>/SRR6357070_1_results --show 3
 exit code 0 (expected 0): OK
 
 file                : SRR6357070_1.fastq.gz
@@ -255,8 +348,9 @@ SRR6357070.25017281     101       36.60
 SRR6357070.6710070     101       36.76
 SRR6357070.5843839     101       36.80
 
-CSV files in /home/claude/work/seqqc/docs/results/SRR6357070_1_results:
+CSV files in <temp>/SRR6357070_1_results:
   summary.csv
+  per_read_quality.csv
   read_lengths.csv
   gc_distribution.csv
   per_position_quality.csv
@@ -265,27 +359,32 @@ CSV files in /home/claude/work/seqqc/docs/results/SRR6357070_1_results:
 ----------------------------------------------------------------------
 
 $ seqqc compare data/SRR6357070_1.fastq.gz data/SRR6357070_1_fastqc.zip --out docs/results/SRR6357070_1_checks.csv --details docs/results/SRR6357070_1_details.csv --report docs/results/SRR6357070_1_report.md
-exit code 0 (expected 0 or 1): OK
+exit code 0 (expected 0): OK
 
-check                           result     difference  allowed   where
-total sequences                 EXACT               0        0   FastQC 50000, seqqc 50000
-sequence length                 EXACT               0        0   FastQC 101, seqqc 101-101
-overall GC%                     EXACT               0        1   FastQC 40, seqqc 40.25
-mean quality                    EXACT       7.105e-15      0.1   no difference
-median quality                  EXACT               0        1   no difference
-lower quartile                  EXACT               0        1   no difference
-upper quartile                  EXACT               0        1   no difference
-10th percentile                 EXACT               0        1   no difference
-90th percentile                 EXACT               0        1   no difference
-base content (%)                EXACT       7.105e-15      0.5   no difference
-N content (%)                   EXACT       6.939e-18      0.5   no difference
-GC distribution (FastQC model)  EXACT               0     0.01   no difference
+check                                 result     difference  allowed   where / why
+input: file name                      EXACT               0     same   SRR6357070_1.fastq.gz
+input: encoding                       EXACT               0     same   FastQC 'Sanger / Illumina 1.9', seqqc offset 33
+total sequences                       EXACT               0        0   FastQC 50000, seqqc 50000
+sequence length                       EXACT               0        0   FastQC 101, seqqc 101-101
+input: length distribution            EXACT               0        0   no difference
+input: per-read quality distribution  EXACT               0        0   no difference
+input: exact content per position     EXACT       7.105e-15        0   no difference
+overall GC%                           EXACT               0        1   FastQC 40, seqqc 40.25
+mean quality                          EXACT       7.105e-15      0.1   no difference
+median quality                        EXACT               0        1   no difference
+lower quartile                        EXACT               0        1   no difference
+upper quartile                        EXACT               0        1   no difference
+10th percentile                       EXACT               0        1   no difference
+90th percentile                       EXACT               0        1   no difference
+base content (%)                      EXACT       7.105e-15      0.5   no difference
+N content (%)                         EXACT       6.939e-18      0.5   no difference
+GC distribution (FastQC model)        EXACT               0     0.01   no difference
 
-all checks passed (12 of 12 exactly equal)
+RESULT: PASSED (17 of 17 checks exactly equal)
 
 ----------------------------------------------------------------------
 
-$ seqqc fastq data/ERR044595_1M_1.fastq.gz --out-dir docs/results/ERR044595_1M_1_results --show 3
+$ seqqc fastq data/ERR044595_1M_1.fastq.gz --out-dir <temp>/ERR044595_1M_1_results --show 3
 exit code 0 (expected 0): OK
 
 file                : ERR044595_1M_1.fastq.gz
@@ -307,8 +406,9 @@ ERR044595.1           75       39.79
 ERR044595.1188960      75       40.03
 ERR044595.1794060      75       38.93
 
-CSV files in /home/claude/work/seqqc/docs/results/ERR044595_1M_1_results:
+CSV files in <temp>/ERR044595_1M_1_results:
   summary.csv
+  per_read_quality.csv
   read_lengths.csv
   gc_distribution.csv
   per_position_quality.csv
@@ -317,44 +417,28 @@ CSV files in /home/claude/work/seqqc/docs/results/ERR044595_1M_1_results:
 ----------------------------------------------------------------------
 
 $ seqqc compare data/ERR044595_1M_1.fastq.gz data/ERR044595_1M_1_fastqc.zip --out docs/results/ERR044595_1M_1_checks.csv --details docs/results/ERR044595_1M_1_details.csv --report docs/results/ERR044595_1M_1_report.md
-exit code 0 (expected 0 or 1): OK
+exit code 0 (expected 0): OK
 
-check                           result     difference  allowed   where
-total sequences                 EXACT               0        0   FastQC 1000000, seqqc 1000000
-sequence length                 EXACT               0        0   FastQC 75, seqqc 75-75
-overall GC%                     EXACT               0        1   FastQC 33, seqqc 33.03
-mean quality                    EXACT       7.105e-15      0.1   no difference
-median quality                  EXACT               0        1   no difference
-lower quartile                  EXACT               0        1   no difference
-upper quartile                  EXACT               0        1   no difference
-10th percentile                 EXACT               0        1   no difference
-90th percentile                 EXACT               0        1   no difference
-base content (%)                EXACT       7.105e-15      0.5   no difference
-N content (%)                   EXACT       1.735e-18      0.5   no difference
-GC distribution (FastQC model)  EXACT               0     0.01   no difference
+check                                 result     difference  allowed   where / why
+input: file name                      EXACT               0     same   ERR044595_1M_1.fastq.gz
+input: encoding                       EXACT               0     same   FastQC 'Sanger / Illumina 1.9', seqqc offset 33
+total sequences                       EXACT               0        0   FastQC 1000000, seqqc 1000000
+sequence length                       EXACT               0        0   FastQC 75, seqqc 75-75
+input: length distribution            EXACT               0        0   no difference
+input: per-read quality distribution  EXACT               0        0   no difference
+input: exact content per position     EXACT       7.105e-15        0   no difference
+overall GC%                           EXACT               0        1   FastQC 33, seqqc 33.03
+mean quality                          EXACT       7.105e-15      0.1   no difference
+median quality                        EXACT               0        1   no difference
+lower quartile                        EXACT               0        1   no difference
+upper quartile                        EXACT               0        1   no difference
+10th percentile                       EXACT               0        1   no difference
+90th percentile                       EXACT               0        1   no difference
+base content (%)                      EXACT       7.105e-15      0.5   no difference
+N content (%)                         EXACT       1.735e-18      0.5   no difference
+GC distribution (FastQC model)        EXACT               0     0.01   no difference
 
-all checks passed (12 of 12 exactly equal)
-
-----------------------------------------------------------------------
-
-$ seqqc compare data/SRR6357070_1.fastq.gz data/ERR044595_1M_1_fastqc.zip
-exit code 1 (expected 1): OK
-
-check                           result     difference  allowed   where
-total sequences                 FAIL          9.5e+05        0   FastQC 1000000, seqqc 50000
-sequence length                 FAIL               52        0   FastQC 75, seqqc 101-101
-overall GC%                     FAIL                7        1   FastQC 33, seqqc 40.25
-mean quality                    FAIL            4.412      0.1   position 4
-median quality                  FAIL                4        1   position 4
-lower quartile                  FAIL                4        1   position 4
-upper quartile                  FAIL                4        1   position 4
-10th percentile                 FAIL                7        1   position 75
-90th percentile                 FAIL                4        1   position 4
-base content (%)                FAIL            29.57      0.5   base G, position 1
-N content (%)                   PASS           0.2258      0.5   position 4
-GC distribution (FastQC model)  FAIL         8.04e+04     0.01   GC 33%
-
-FAILED: total sequences, sequence length, overall GC%, mean quality, median quality, lower quartile, upper quartile, 10th percentile, 90th percentile, base content (%), GC distribution (FastQC model)
+RESULT: PASSED (17 of 17 checks exactly equal)
 
 ----------------------------------------------------------------------
 

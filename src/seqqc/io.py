@@ -6,8 +6,15 @@ gzip-compressed files (.gz) are opened transparently.
 
 FASTQ validation (see check_fastq_record): every record must have 4 lines,
 a header that starts with '@', a third line that starts with '+', a sequence
-made only of A/C/G/T/N, and a quality string with exactly one valid character
-per base.
+made of DNA codes and a quality string with exactly one valid character per base.
+
+Two decisions about the format:
+
+* The IUPAC ambiguity codes R Y S W K M B D H V are accepted (upper or lower case),
+  next to A C G T N, as FastQC does.
+* Wrapped (multi-line) FASTQ is NOT supported: one record is exactly 4 lines. Illumina
+  software writes 4 lines and FastQC cannot read wrapped files either. Such a file is
+  rejected with a message that says how to convert it.
 """
 
 import gzip
@@ -44,7 +51,11 @@ def open_text(path):
 # FASTQ
 # ----------------------------------------------------------------------------
 
-_VALID_SEQUENCE = re.compile(r"[ACGTNacgtn]*")
+IUPAC_AMBIGUITY_CODES = "RYSWKMBDHV"   # "one of several bases"; N means "any base"
+_VALID_SEQUENCE = re.compile(f"[ACGTN{IUPAC_AMBIGUITY_CODES}]*", re.IGNORECASE)
+_WRAPPED_HINT = ("it looks like a wrapped (multi-line) FASTQ file, which is not supported "
+                 "(FastQC cannot read it either): make it 4 lines per read first, "
+                 "for example with  seqtk seq -l0 in.fastq > out.fastq")
 _HIGHEST_QUALITY_CHAR = "~"  # ASCII 126, the last printable character
 
 
@@ -58,7 +69,8 @@ def check_fastq_record(record_number, line_number, header, seq, plus, qual, offs
     if not header.startswith("@"):
         raise FormatError(f"{where}: the header line must start with '@'")
     if not plus.startswith("+"):
-        raise FormatError(f"{where}: the third line must start with '+'")
+        hint = f"; {_WRAPPED_HINT}" if plus and _VALID_SEQUENCE.fullmatch(plus) else ""
+        raise FormatError(f"{where}: the third line must start with '+'{hint}")
     if len(seq) != len(qual):
         raise FormatError(
             f"{where}: sequence length ({len(seq)}) is not equal to "
@@ -66,7 +78,8 @@ def check_fastq_record(record_number, line_number, header, seq, plus, qual, offs
         )
     if not _VALID_SEQUENCE.fullmatch(seq):
         raise FormatError(
-            f"{where}: the sequence contains characters other than A, C, G, T, N"
+            f"{where}: the sequence contains characters other than A, C, G, T, N "
+            f"and the IUPAC codes {' '.join(IUPAC_AMBIGUITY_CODES)}"
         )
     if qual and (min(qual) < chr(offset) or max(qual) > _HIGHEST_QUALITY_CHAR):
         raise FormatError(

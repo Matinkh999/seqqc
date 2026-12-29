@@ -1,6 +1,29 @@
 module,where,statistic,fastqc,seqqc,difference
 Basic Statistics,-,Total Sequences,50000,50000,0
 Basic Statistics,-,Sequence length (shortest + longest),202,202,0
+Sequence Length Distribution,length 101,reads,50000,50000,0
+Per sequence quality scores,quality 15,reads,1,1,0
+Per sequence quality scores,quality 16,reads,6,6,0
+Per sequence quality scores,quality 17,reads,13,13,0
+Per sequence quality scores,quality 18,reads,18,18,0
+Per sequence quality scores,quality 19,reads,55,55,0
+Per sequence quality scores,quality 20,reads,91,91,0
+Per sequence quality scores,quality 21,reads,149,149,0
+Per sequence quality scores,quality 22,reads,242,242,0
+Per sequence quality scores,quality 23,reads,276,276,0
+Per sequence quality scores,quality 24,reads,319,319,0
+Per sequence quality scores,quality 25,reads,400,400,0
+Per sequence quality scores,quality 26,reads,445,445,0
+Per sequence quality scores,quality 27,reads,540,540,0
+Per sequence quality scores,quality 28,reads,566,566,0
+Per sequence quality scores,quality 29,reads,711,711,0
+Per sequence quality scores,quality 30,reads,784,784,0
+Per sequence quality scores,quality 31,reads,1008,1008,0
+Per sequence quality scores,quality 32,reads,1240,1240,0
+Per sequence quality scores,quality 33,reads,1656,1656,0
+Per sequence quality scores,quality 34,reads,2557,2557,0
+Per sequence quality scores,quality 35,reads,5002,5002,0
+Per sequence quality scores,quality 36,reads,33921,33921,0
 Basic Statistics,-,%GC,40,40,0
 Per base sequence quality,position 1,mean quality,32.04002,32.04002,0
 Per base sequence quality,position 1,median quality,33,33,0
